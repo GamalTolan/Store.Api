@@ -1,0 +1,21 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Store.Domain.Entities;
+
+namespace Store.Infrastructure.DbContexts;
+
+public class StoreDbContext : DbContext
+{
+    public StoreDbContext(DbContextOptions<StoreDbContext> options) :base(options)
+    {
+        
+    }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(StoreDbContext).Assembly);
+        base.OnModelCreating(modelBuilder);
+    }
+
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductType> Types => Set<ProductType>();
+    public DbSet<Brand> Brands => Set<Brand>(); 
+}
