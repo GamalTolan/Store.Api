@@ -11,12 +11,12 @@ public class TypeConfiguration : IEntityTypeConfiguration<ProductType>
         builder.Property(x => x.Name)
             .IsRequired()
             .HasMaxLength(100);
+        builder.Property(x => x.UpdatedAt)
+            .IsRequired(false);
 
         builder.Property(x => x.CreatedAt)
             .IsRequired();
 
-        builder.Property(x => x.UpdatedAt)
-            .IsRequired();
 
         builder.HasMany(x => x.Products)
             .WithOne(x => x.ProductType)

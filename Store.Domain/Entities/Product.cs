@@ -1,4 +1,5 @@
-﻿using System.Xml.Linq;
+﻿using Store.Domain.Common;
+using System.Xml.Linq;
 
 namespace Store.Domain.Entities;
 
@@ -18,99 +19,109 @@ public class Product : BaseEntity
     public ProductType ProductType { get; private set; } = null!;
 
     private Product() { }
-    private Product(
-       string name,
-       string description,
-       string pictureUrl,
-       decimal price,
-       Guid brandId,
-       Guid productTypeId)
+    public static Result<Product> Create(
+    string name,
+    string description,
+    string pictureUrl,
+    decimal price,
+    Guid brandId,
+    Guid productTypeId)
     {
-        SetName(name);
-        SetDescription(description);
-        SetPictureUrl(pictureUrl);
-        ChangePrice(price);
-        ChangeBrand(brandId);
-        ChangeProductType(productTypeId);
+        var product = new Product();
+
+        var result = product.SetName(name);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        result = product.SetDescription(description);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        result = product.SetPictureUrl(pictureUrl);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        result = product.ChangePrice(price);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        result = product.ChangeBrand(brandId);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        result = product.ChangeProductType(productTypeId);
+        if (result.IsFailure)
+            return Result<Product>.Failure(result.Error!);
+        return Result<Product>.Success(product);
     }
-    public static Product Create(string name,
-        string description,
-        string pictureUrl,
-        decimal price,
-        Guid brandId,
-        Guid productTypeId)
+    public Result Update(
+    string name,
+    string description,
+    string pictureUrl,
+    decimal price,
+    Guid brandId,
+    Guid productTypeId)
     {
-        return new Product(
-            name,
-            description,
-            pictureUrl,
-            price,
-            brandId,
-            productTypeId);
+        var result = SetName(name);
+        if (result.IsFailure)
+            return result;
+        result = SetDescription(description);
+        if (result.IsFailure)
+            return result;
+        result = SetPictureUrl(pictureUrl);
+        if (result.IsFailure)
+            return result;
+        result = ChangePrice(price);
+        if (result.IsFailure)
+            return result;
+        result = ChangeBrand(brandId);
+        if (result.IsFailure)
+            return result;
+        return ChangeProductType(productTypeId);
     }
 
-
-    private void SetName(string name)
+    private Result SetName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException(
-                "Product name is required.",
-                nameof(name));
+            return Result.Failure(ProductErrors.NameRequired);
         if (name.Length > NameMaxLength)
-            new ArgumentException("Name Length is too long.");
+            return Result.Failure(ProductErrors.NameTooLong);
 
         Name = name.Trim();
+        return Result.Success();
     }
-    private void SetDescription(string descrioption)
+    private Result SetDescription(string description)
     {
-        if (string.IsNullOrWhiteSpace(descrioption))
-            throw new ArgumentException(
-                "Product name is required.",
-                nameof(descrioption));
-        if (descrioption.Length > DescriptionMaxLength)
-            new ArgumentException("Description Length is too long.");
-
-
-        Name = descrioption.Trim();
+        if (string.IsNullOrWhiteSpace(description))
+            return Result.Failure(ProductErrors.DescriptionRequired);
+        if (description.Length > DescriptionMaxLength)
+            return Result.Failure(ProductErrors.DescriptionTooLong);
+        Description = description.Trim();
+        return Result.Success();
     }
-    private void SetPictureUrl(string url)
+    private Result SetPictureUrl(string url)
     {
         if (string.IsNullOrWhiteSpace(url))
-            throw new ArgumentException(
-                "PictureUrl is required.",
-                nameof(url));
-        if(url.Length > PictureMaxLength)
-            new ArgumentException("PictureUrl Length is too long.");
-
-
-        Name = url.Trim();
+            return Result.Failure(ProductErrors.PictureUrlRequired);
+        if (url.Length > PictureMaxLength)
+            return Result.Failure(ProductErrors.PictureUrlTooLong);
+        PictureUrl = url.Trim();
+        return Result.Success();
     }
-
-    public void ChangePrice(decimal price)
+    public Result ChangePrice(decimal price)
     {
         if (price <= 0)
-            throw new ArgumentException("Product price must be greater than zero.",
-                nameof(price));
+            return Result.Failure(ProductErrors.PriceInvalid);
         Price = price;
-
+        return Result.Success();
     }
-    public void ChangeBrand(Guid brandId)
+    public Result ChangeBrand(Guid brandId)
     {
         if (brandId == Guid.Empty)
-            throw new ArgumentException(
-                "Brand ID cannot be empty.",
-                nameof(brandId));
-
+            return Result.Failure(ProductErrors.BrandRequired);
         BrandId = brandId;
+        return Result.Success();
     }
-    public void ChangeProductType(Guid typeId)
+    public Result ChangeProductType(Guid typeId)
     {
         if (typeId == Guid.Empty)
-            throw new ArgumentException(
-                "Type ID cannot be empty.",
-                nameof(typeId));
-
-        BrandId = typeId;
+            return Result.Failure(ProductErrors.ProductTypeRequired);
+        ProductTypeId = typeId;
+        return Result.Success();
     }
-
 }

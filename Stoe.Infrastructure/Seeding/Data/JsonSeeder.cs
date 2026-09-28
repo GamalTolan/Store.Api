@@ -21,9 +21,14 @@ public class JsonSeeder
     {
         if (await dbSet.AnyAsync(ct))
             return;
-        var path = Path.Combine(AppContext.BaseDirectory, "Seeding", "Data",fileName);
+        var path = Path.Combine(AppContext.BaseDirectory, "Seeding", "Data", fileName);
+        Console.WriteLine($"Looking for seed file at: {path}");
+
         if (!File.Exists(path))
-            return;
+        {
+            throw new FileNotFoundException(
+                $"Seed file not found: {path}");
+        }
 
         await using var stream = File.OpenRead(path);
         var models = await JsonSerializer.DeserializeAsync<List<TModel>>(stream, Options, ct);
@@ -31,5 +36,5 @@ public class JsonSeeder
         await dbSet.AddRangeAsync(models.Select(map), ct);
 
     }
-    
+
 }

@@ -11,7 +11,9 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.Name).IsRequired().HasMaxLength(200);
         builder.Property(p => p.Description).IsRequired().HasMaxLength(700);
         builder.Property(p => p.PictureUrl).IsRequired().HasMaxLength(500);
-       
+        builder.Property(x => x.UpdatedAt).IsRequired(false);
+
+
         builder.HasOne(p => p.Brand)
             .WithMany(b => b.Products)
             .HasForeignKey(p=>p.BrandId).OnDelete(DeleteBehavior.NoAction);
