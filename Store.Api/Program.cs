@@ -1,4 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Store.Infrastructure;
+using Store.Infrastructure.DbContexts;
+using Store.Infrastructure.Seeding;
+using Store.Infrastructure.Seeding.Data;
 namespace Store.Api
 {
     public class Program
@@ -10,8 +15,18 @@ namespace Store.Api
             
             builder.Services.AddPresentation();
             builder.Services.AddInfrastructure(builder.Configuration);
-            builder.Services.AddPresentation();
             var app = builder.Build();
+            app.UseExceptionHandler();
+
+            if (app.Environment.IsDevelopment())
+            {
+                await using var scope = app.Services.CreateAsyncScope();
+                var dbSeed = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+                var context = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
+                await context.Database.MigrateAsync();
+                await dbSeed.SeedAllAsync();
+            }
+
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

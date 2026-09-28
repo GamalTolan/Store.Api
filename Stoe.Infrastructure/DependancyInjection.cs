@@ -17,6 +17,7 @@ public static class DependancyInjection
 
         service.AddScoped<IDataSeeder, BroductBrandSeeder>();
         service.AddScoped<IDataSeeder, ProductTypeSeeder>();
+        service.AddScoped<DatabaseSeeder>();
         return service;
     }
 }
