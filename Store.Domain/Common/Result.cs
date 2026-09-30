@@ -8,9 +8,10 @@ public class Result
 {
     protected Result(bool isSuccess, Error? error = null)
     {
-        if (IsSuccess && error is not null)
+        if (isSuccess && error is not null)
             throw new InvalidOperationException("Success Result cannot has an error.");
-        if (!IsSuccess && error is null)
+
+        if (!isSuccess && error is null)
             throw new InvalidOperationException("Error cannot be null");
 
         IsSuccess = isSuccess;
@@ -32,9 +33,11 @@ public class Result
 
 public sealed class Result<TValue> : Result
 {
+    
     private Result(TValue? value , bool isSuccess, Error? error = null) :base(isSuccess, error)
     {
         Value = value;
+       
         
     }
     public TValue? Value { get;  }
@@ -44,4 +47,10 @@ public sealed class Result<TValue> : Result
 
     public new static Result<TValue> Failure(Error error)
       => new(default, false ,error);
+
+    public TResult Match<TResult>(Func<TValue, TResult> success, Func<Error,TResult> failure)
+    {
+        return IsSuccess ? success(Value!) : failure(Error!);
+
+    }
 }

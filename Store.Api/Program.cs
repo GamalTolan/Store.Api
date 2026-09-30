@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
+using Store.Application;
 using Store.Infrastructure;
 using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Seeding;
-using Store.Infrastructure.Seeding.Data;
 namespace Store.Api
 {
     public class Program
@@ -12,9 +11,10 @@ namespace Store.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            
+
             builder.Services.AddPresentation();
             builder.Services.AddInfrastructure(builder.Configuration);
+            builder.Services.AddApplication();
             var app = builder.Build();
             app.UseExceptionHandler();
 

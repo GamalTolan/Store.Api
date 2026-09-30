@@ -16,10 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Stoe.Infrastructure\Store.Infrastructure.csproj" />
     <ProjectReference Include="..\Store.Application\Store.Application.csproj" />
   </ItemGroup>
@@ -28,6 +24,10 @@
     <Content Update="Properties\appsettings.Production.json">
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
 </Project>
