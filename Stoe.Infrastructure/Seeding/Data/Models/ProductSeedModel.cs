@@ -11,6 +11,6 @@ public class ProductSeedModel
     public string Description { get; set; } = null!;
     public string PictureUrl { get; set; } = null!;
     public decimal Price { get; set; }
-    public string BrandName { get; set; } = null!;
-    public string TypeName { get; set; } = null!;
+    public Guid BrandId { get; set; } 
+    public Guid ProductTypeId { get; set; }
 }

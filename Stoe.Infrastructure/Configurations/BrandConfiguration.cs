@@ -13,5 +13,6 @@ public class BrandConfiguration : IEntityTypeConfiguration<Brand>
 
         builder.HasMany(x=>x.Products).WithOne(x=>x.Brand).HasForeignKey(x => x.BrandId)
             .OnDelete(DeleteBehavior.NoAction);
+        builder.HasQueryFilter(b => b.IsDeleted == false);
     }
 }
