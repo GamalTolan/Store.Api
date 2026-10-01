@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Store.Api.Models;
 using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Types.Dtos;
@@ -9,10 +10,10 @@ namespace Store.Api.Controllers
     public class BrandsController(GetAllBrandsQuery getAllBrands) : ApiControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<GetAllBrandsResponse>>> GetAll(CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllBrandsResponse>>>> GetAll(CancellationToken ct = default)
         {
             var brands = await getAllBrands.ExecuteAsync(ct);
-            return Ok(brands.Value);
+            return FromResult(brands);
         }
     }
 }

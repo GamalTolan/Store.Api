@@ -1,0 +1,121 @@
+
+[
+  {
+    "Id": "10000000-0000-0000-0000-000000000001",
+    "Name": "Classic White T-Shirt",
+    "Description": "A soft cotton white t-shirt that goes with everything. Perfect for casual everyday wear.",
+    "Price": 120,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790815999/ClassicWhiteTShirt.jpg",
+    "BrandName": "H&M",
+    "TypeName": "Tops"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000002",
+    "Name": "Slim Fit Jeans",
+    "Description": "These mid-rise slim fit jeans offer a comfortable stretch and a stylish look for all occasions.",
+    "Price": 350,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816001/SlimFitJeans.jpg",
+    "BrandName": "ZARA",
+    "TypeName": "Bottoms"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000003",
+    "Name": "Denim Jacket",
+    "Description": "A timeless denim jacket with a slightly faded wash. Layer it over any outfit for an instant upgrade.",
+    "Price": 500,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816000/DenimJacket.jpg",
+    "BrandName": "ZARA",
+    "TypeName": "Outerwear & Dresses"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000004",
+    "Name": "Cotton Hoodie",
+    "Description": "Soft and cozy cotton hoodie with adjustable drawstring and kangaroo pocket. Ideal for cool evenings.",
+    "Price": 400,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816000/CottonHoodie.jpg",
+    "BrandName": "Nike",
+    "TypeName": "Tops"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000005",
+    "Name": "Formal Blazer",
+    "Description": "Tailored-fit blazer that adds a touch of sophistication to any outfit. Perfect for business or evening wear.",
+    "Price": 850,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790815999/FormalBlazer.jpg",
+    "BrandName": "Activ",
+    "TypeName": "Outerwear & Dresses"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000006",
+    "Name": "Summer Floral Dress",
+    "Description": "Flowy floral summer dress with adjustable straps and a flattering waistline. Breathable and comfortable.",
+    "Price": 450,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816002/SummerFloralDress.jpg",
+    "BrandName": "Mango",
+    "TypeName": "Outerwear & Dresses"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000007",
+    "Name": "Men's Leather Jacket",
+    "Description": "Classic brown leather jacket with zip closure and side pockets. Durable and stylish for all seasons.",
+    "Price": 1200,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816001/MensLeatherJacket.jpg",
+    "BrandName": "Levi's",
+    "TypeName": "Outerwear & Dresses"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000008",
+    "Name": "Casual Sneakers",
+    "Description": "Lightweight sneakers designed for everyday wear. Breathable material with cushioned soles.",
+    "Price": 600,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816000/CasualSneakers.jpg",
+    "BrandName": "Nike",
+    "TypeName": "Accessories & Footwear"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000009",
+    "Name": "Classic Black Dress Pants",
+    "Description": "Slim-cut black dress pants that offer a polished look for formal or office wear.",
+    "Price": 400,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790815999/ClassicBlackDressPants.jpg",
+    "BrandName": "H&M",
+    "TypeName": "Bottoms"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000010",
+    "Name": "Knitted Sweater",
+    "Description": "Warm knitted sweater with a crew neckline and ribbed cuffs. Ideal for layering in winter.",
+    "Price": 380,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816000/KnittedSweater.jpg",
+    "BrandName": "ZARA",
+    "TypeName": "Tops"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000011",
+    "Name": "Men's Polo Shirt",
+    "Description": "Classic short-sleeve polo shirt with a soft feel and neat collar. Perfect for casual Fridays.",
+    "Price": 200,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816001/MensPoloShirt.jpg",
+    "BrandName": "Activ",
+    "TypeName": "Tops"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000012",
+    "Name": "Women's Trench Coat",
+    "Description": "Chic beige trench coat with adjustable belt and water-resistant fabric. A wardrobe essential.",
+    "Price": 950,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816002/WomensTrenchCoat.jpg",
+    "BrandName": "Mango",
+    "TypeName": "Outerwear & Dresses"
+  },
+  {
+    "Id": "10000000-0000-0000-0000-000000000013",
+    "Name": "Wool Scarf",
+    "Description": "Soft wool scarf that keeps you warm while adding a stylish touch to your winter outfits.",
+    "Price": 150,
+    "PictureUrl": "https://res.cloudinary.com/owipkjre/image/upload/v1790816003/WoolScarf.jpg",
+    "BrandName": "ZARA",
+    "TypeName": "Accessories & Footwear"
+  }
+]
+
