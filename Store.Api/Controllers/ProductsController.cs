@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Store.Api.Models;
 using Store.Application.Products.Dtos;
 using Store.Application.Products.Quries;
 
@@ -9,17 +10,16 @@ namespace Store.Api.Controllers
     {
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<GetAllProductsResponce>>> GetAll(CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllProductsResponce>>>> GetAll(CancellationToken ct = default)
         {
             var products = await getAllProducts.ExecuteAsync(ct);
-            return Ok(products.Value);
+            return FromResult(products);
         }
         [HttpGet("{id:guid}")]
-        public async Task<ActionResult<GetByIdProductsResponce>> GetbyId(Guid id, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<GetByIdProductsResponce>>> GetbyId(Guid id, CancellationToken ct = default)
         {
             var product = await getByIdProduct.ExecuteAsync(id, ct);
-            return product.Match<ActionResult<GetByIdProductsResponce>>
-                (p => Ok(p), error => NotFound(error.ErrorMessage));
+            return FromResult(product);
 
         }
 
