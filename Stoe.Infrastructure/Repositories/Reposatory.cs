@@ -13,7 +13,7 @@ namespace Store.Infrastructure.Repositories
          => _dbSet.Add(entity);
 
         public void Delete(T entity)
-        => entity.MarkAsDeleted();
+         => _dbSet.Remove(entity);
 
         public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct = default)
           => await _dbSet.AsNoTracking().ToListAsync(ct);

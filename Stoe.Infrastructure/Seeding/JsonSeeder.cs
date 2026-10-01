@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace Store.Infrastructure.Seeding.Data;
+namespace Store.Infrastructure.Seeding;
 
 public class JsonSeeder
 {
@@ -35,6 +35,21 @@ public class JsonSeeder
         if (models is null || models.Count == 0) return;
         await dbSet.AddRangeAsync(models.Select(map), ct);
 
+    }
+    public static async Task SeedEmpityFromUrlAsync<TEntity, TModel>(
+    DbSet<TEntity> dbSet,
+    string url,
+    Func<TModel, TEntity> map,
+    HttpClient httpClient,
+    CancellationToken ct) where TEntity : BaseEntity
+    {
+        if (await dbSet.AnyAsync(ct))
+            return;
+        await using var stream = await httpClient.GetStreamAsync(url, ct);
+        var models = await JsonSerializer.DeserializeAsync<List<TModel>>(stream, Options, ct);
+        if (models is null || models.Count == 0)
+            return;
+        await dbSet.AddRangeAsync(models.Select(map), ct);
     }
 
 }

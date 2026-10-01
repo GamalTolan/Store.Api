@@ -1,7 +1,6 @@
 ﻿using Store.Domain.Entities;
 using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Seeding.Data.Models;
-using Store.Infrastructure.Seeding.Data;
 
 namespace Store.Infrastructure.Seeding;
 

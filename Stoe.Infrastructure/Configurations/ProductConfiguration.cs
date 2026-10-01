@@ -21,7 +21,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.HasOne(p => p.ProductType)
             .WithMany(t => t.Products)
             .HasForeignKey(p=>p.ProductTypeId).OnDelete(DeleteBehavior.NoAction); ;
-     
+
+        builder.HasQueryFilter(b => b.IsDeleted == false);
 
     }
 }
