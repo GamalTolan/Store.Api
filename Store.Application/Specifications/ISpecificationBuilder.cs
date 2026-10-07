@@ -35,11 +35,12 @@ public interface ISpecificationBuilder<T, TResult>
     ISpecificationBuilder<T, TResult> Select(Expression<Func<T, TResult>> selector);
     ISpecificationBuilder<T, TResult> SelectMany(Expression<Func<T, IEnumerable<TResult>>> selector);
 }
-public interface IOrderSpecificationBuilder<T> : ISpecificationBuilder<T> 
+public interface IOrderSpecificationBuilder<T> : ISpecificationBuilder<T>
 {
     IOrderSpecificationBuilder<T> ThenBy(Expression<Func<T, object>> orderByExpression);
     IOrderSpecificationBuilder<T> ThenByDescending(Expression<Func<T, object>> orderByExpression);
 }   
+
 
 
 public interface IIncludeSpecificationBuilder<T, TProperty> : ISpecificationBuilder<T> 

@@ -1,0 +1,16 @@
+﻿using Store.Domain.Entities;
+using Store.Domain.Specifications;
+
+namespace Store.Domain.Reposirories;
+
+public interface IReadRepsitory<T> where T : BaseEntity
+{
+ 
+    Task <T?> FirstOrDefultAsync(ISpecification<T> specification, CancellationToken ct = default);
+    Task<TResult?> FirstOrDefultAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default);
+    Task<IReadOnlyList<T>> ListAsync(ISpecification<T> specification, CancellationToken ct = default);
+    Task <IReadOnlyList<TResult>> ListAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default);
+    Task<int> CountAsync(ISpecification<T> specification, CancellationToken ct = default);
+    Task<bool> AnyAsync(ISpecification<T> specification, CancellationToken ct = default);
+
+}
