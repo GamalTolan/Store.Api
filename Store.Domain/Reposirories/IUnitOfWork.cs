@@ -7,6 +7,6 @@ namespace Store.Domain.Reposirories;
 
 public interface IUnitOfWork
 {
-    IRepository<T> Repository<T>(T entity) where T : BaseEntity;
+    IRepository<T> Repository<T>() where T : BaseEntity;
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }

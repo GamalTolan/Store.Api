@@ -1,0 +1,17 @@
+﻿using Store.Application.Messaging;
+using Store.Application.Types.Dtos;
+using Store.Application.Types.Specifications;
+using Store.Domain.Common;
+using Store.Domain.Entities;
+using Store.Domain.Reposirories;
+
+namespace Store.Application.Types.Quries.Handlers;
+
+public class GetAllTypesQueryHandler(IRepository<ProductType> repository) : IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponce>>>
+{
+    public async Task<Result<IReadOnlyList<GetAllTypesResponce>>> Handle(GetAllTypesQuery query, CancellationToken ct = default)
+    {
+        var types =await repository.ListAsync(new TypesListSpecification(), ct);
+        return Result<IReadOnlyList<GetAllTypesResponce>>.Success(types);
+    }
+}

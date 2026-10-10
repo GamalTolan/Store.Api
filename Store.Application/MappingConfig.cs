@@ -14,11 +14,11 @@ public class MappingConfig : IRegister
             .Map(dest => dest.BrndName, src => src.Brand.Name)
             .Map(dest => dest.TypeName, src => src.ProductType.Name);
 
-        config.NewConfig<Product, GetByIdProductsResponce>()
+        config.NewConfig<Product, GetByIdProductResponce>()
             .Map(dest => dest.BrndName, src => src.Brand.Name)
             .Map(dest => dest.TypeName, src => src.ProductType.Name);
 
-        config.NewConfig<ProductType, GetAllTypesResponse>();
-        config.NewConfig<Brand, GetAllBrandsResponse>();
+        config.NewConfig<ProductType, GetAllTypesResponce>();
+        config.NewConfig<Brand, GetAllBrandsResponce>();
     }
 }
