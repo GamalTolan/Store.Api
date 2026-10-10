@@ -1,4 +1,5 @@
-﻿using Store.Application.Products.Dtos;
+﻿using Store.Application.Messaging;
+using Store.Application.Products.Dtos;
 using Store.Application.Products.Specifications;
 using Store.Domain.Common;
 using Store.Domain.Entities;
@@ -9,12 +10,7 @@ using System.Text;
 
 namespace Store.Application.Products.Quries;
 
-public class GetAllProductsQuery(IRepository<Product> productRepository)
-{
-    public async Task<Result<IReadOnlyList<GetAllProductsResponce>>> ExecuteAsync(CancellationToken ct = default)
-    {
-        var products = await productRepository.ListAsync(new ProductsListSpecification(), ct);
-        return  Result<IReadOnlyList<GetAllProductsResponce>>.Success(products);
-    }
+public class GetAllProductsQuery() : IQuery<Result<IReadOnlyList<GetAllProductsResponce>>>
+{ 
 
 }

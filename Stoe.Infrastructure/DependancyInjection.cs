@@ -1,12 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Store.Application.Brands;
-using Store.Application.Products;
-using Store.Application.Types;
+using Store.Domain.Reposirories;
 using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Interceptors;
-using Store.Infrastructure.Queries;
+using Store.Infrastructure.Repositories;
 using Store.Infrastructure.Seeding;
 
 namespace Store.Infrastructure;
@@ -28,10 +26,8 @@ public static class DependancyInjection
         service.AddHttpClient<ProductSeeder>();
         service.AddScoped<IDataSeeder, ProductSeeder>();
         service.AddScoped<DatabaseSeeder>();
-        service.AddScoped<IProductQueryService, ProductQueryService>();
-        service.AddScoped<ITypeQueryService, TypeQueryService>();
-        service.AddScoped<IBrandQueryService, BrandQueryService>();
-       
+        service.AddScoped(typeof(IRepository<>), typeof(Reposatory<>));
+        service.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return service;
     }

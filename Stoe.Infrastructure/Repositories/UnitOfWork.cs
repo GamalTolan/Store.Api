@@ -9,7 +9,7 @@ namespace Store.Infrastructure.Repositories;
 public class UnitOfWork(StoreDbContext context) : IUnitOfWork
 {
     private readonly ConcurrentDictionary<Type, object> _repositories = new();
-    public IRepository<T> Repository<T>(T entity) where T : BaseEntity
+    public IRepository<T> Repository<T>() where T : BaseEntity
     {
         var type = typeof(T);
         if (_repositories.TryGetValue(type, out var repo))
