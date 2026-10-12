@@ -1,4 +1,5 @@
 ﻿using Store.Api.Middlewares;
+using System.Text.Json.Serialization;
 
 namespace Store.Api;
 
@@ -8,7 +9,12 @@ public static class DependancyInjection
     {
         services.AddProblemDetails();
         services.AddExceptionHandler<GlobalExceptionMiddleware>();
-        services.AddControllers();
+        services.AddControllers().AddJsonOptions(options =>
+        {
+           options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter());
+        });
+       
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
         return services;

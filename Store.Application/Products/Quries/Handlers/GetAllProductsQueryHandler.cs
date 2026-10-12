@@ -11,11 +11,11 @@ using System.Text;
 namespace Store.Application.Products.Quries.Handlers;
 
 public class GetAllProductsQueryHandler(IRepository<Product> repository) : 
-    IQueryHandler<GetAllProductsQuery,Result<IReadOnlyList<GetAllProductsResponce>>>
+    IQueryHandler<GetAllProductsQuery,Result<IReadOnlyList<GetAllProductsResponse>>>
 {
-    public async Task<Result<IReadOnlyList<GetAllProductsResponce>>> Handle(GetAllProductsQuery query, CancellationToken ct = default)
+    public async Task<Result<IReadOnlyList<GetAllProductsResponse>>> Handle(GetAllProductsQuery query, CancellationToken ct = default)
     {
         var products = await repository.ListAsync(new ProductsListSpecification(), ct);
-        return Result<IReadOnlyList<GetAllProductsResponce>>.Success(products); 
+        return Result<IReadOnlyList<GetAllProductsResponse>>.Success(products); 
     }
 }

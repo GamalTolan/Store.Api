@@ -7,11 +7,11 @@ using Store.Domain.Reposirories;
 
 namespace Store.Application.Brands.Queries.Handlers;
 
-public class GetAllBrandsQueryHandler(IRepository<Brand> repository) : IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponce>>>
+public class GetAllBrandsQueryHandler(IRepository<Brand> repository) : IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponse>>>
 {
-    public async Task<Result<IReadOnlyList<GetAllBrandsResponce>>> Handle(GetAllBrandsQuery query, CancellationToken ct = default)
+    public async Task<Result<IReadOnlyList<GetAllBrandsResponse>>> Handle(GetAllBrandsQuery query, CancellationToken ct = default)
     {
         var brands = await repository.ListAsync(new BrandsListSpecification(), ct);
-        return Result<IReadOnlyList<GetAllBrandsResponce>>.Success(brands);
+        return Result<IReadOnlyList<GetAllBrandsResponse>>.Success(brands);
     }
 }

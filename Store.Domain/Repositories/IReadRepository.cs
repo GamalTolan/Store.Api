@@ -3,7 +3,7 @@ using Store.Domain.Specifications;
 
 namespace Store.Domain.Reposirories;
 
-public interface IReadRepsitory<T> where T : BaseEntity
+public interface IReadRepository<T> where T : BaseEntity
 {
  
     Task <T?> FirstOrDefultAsync(ISpecification<T> specification, CancellationToken ct = default);

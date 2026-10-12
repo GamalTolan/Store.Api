@@ -4,6 +4,6 @@ using System.Text;
 
 namespace Store.Application.Types.Dtos;
 
-public record GetAllTypesResponce(Guid Id ,string Name)
+public record GetAllTypesResponse(Guid Id ,string Name)
 {
 }

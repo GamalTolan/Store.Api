@@ -7,13 +7,13 @@ using Store.Domain.Reposirories;
 
 namespace Store.Application.Products.Quries.Handlers;
 
-public class GetByIdProductQueryHandler(IRepository<Product> repository) : IQueryHandler<GetByIdProductQuery, Result<GetByIdProductResponce>>
+public class GetByIdProductQueryHandler(IRepository<Product> repository) : IQueryHandler<GetByIdProductQuery, Result<GetByIdProductResponse>>
 {
-    public async Task<Result<GetByIdProductResponce>> Handle(GetByIdProductQuery query, CancellationToken ct = default)
+    public async Task<Result<GetByIdProductResponse>> Handle(GetByIdProductQuery query, CancellationToken ct = default)
     {
         var product = await repository.FirstOrDefultAsync(new ProductByIdSpecification(query.Id));
 
 
-        return Result<GetByIdProductResponce>.Success(product);
+        return Result<GetByIdProductResponse>.Success(product);
     }
 }

@@ -41,7 +41,7 @@ public class PaginationMeta
     public bool HasPrevious => Page > 1;
     public bool HasNext => Page < TotalPages;
 
-    private PaginationMeta(int page, int pageSize, int totalCount)
+    public PaginationMeta(int page, int pageSize, int totalCount)
     {
         if (page < 1)
             throw new ArgumentOutOfRangeException(nameof(page), "Page must be at least 1.");

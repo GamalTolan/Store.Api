@@ -7,7 +7,7 @@ using Store.Infrastructure.Specifications;
 
 namespace Store.Infrastructure.Repositories
 {
-    public class Reposatory<T>(StoreDbContext context) : IRepository<T> where T : BaseEntity
+    public class Repository<T>(StoreDbContext context) : IRepository<T> where T : BaseEntity
     {
         private readonly DbSet<T> _dbSet = context.Set<T>();
 

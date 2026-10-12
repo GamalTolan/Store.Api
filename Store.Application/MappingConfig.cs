@@ -10,15 +10,15 @@ public class MappingConfig : IRegister
 {
     public void Register(TypeAdapterConfig config)
     {
-        config.NewConfig<Product, GetAllProductsResponce>()
+        config.NewConfig<Product, GetAllProductsResponse>()
             .Map(dest => dest.BrndName, src => src.Brand.Name)
             .Map(dest => dest.TypeName, src => src.ProductType.Name);
 
-        config.NewConfig<Product, GetByIdProductResponce>()
+        config.NewConfig<Product, GetByIdProductResponse>()
             .Map(dest => dest.BrndName, src => src.Brand.Name)
             .Map(dest => dest.TypeName, src => src.ProductType.Name);
 
-        config.NewConfig<ProductType, GetAllTypesResponce>();
-        config.NewConfig<Brand, GetAllBrandsResponce>();
+        config.NewConfig<ProductType, GetAllTypesResponse>();
+        config.NewConfig<Brand, GetAllBrandsResponse>();
     }
 }

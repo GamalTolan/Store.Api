@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Store.Api.Models;
 using Store.Domain.Common;
+using Store.Domain.Reposirories;
 
 namespace Store.Api.Controllers;
 
@@ -8,7 +9,13 @@ namespace Store.Api.Controllers;
 [Route("api/[controller]")]
 public class ApiControllerBase : ControllerBase
 {
-    protected  ActionResult<ApiResponce<T>> Sucess<T>(T data, string? message = null, PaginationMeta? paginationMeta = null)
+
+    protected ActionResult<ApiResponce<IReadOnlyList<T>>> FromPagedResult<T>(Result<PagedResult<T>> result , int pageNumber , int pageSize ,string successMessage)
+     => result.IsSuccess ?
+        Sucess(result.Value.Items, successMessage, new PaginationMeta(pageNumber, pageSize, result.Value.TotalCount))
+        : Problem(result);
+
+    protected ActionResult<ApiResponce<T>> Sucess<T>(T data, string? message = null, PaginationMeta? paginationMeta = null)
     {
         return Ok(ApiResponce<T>.Ok(data, HttpContext.TraceIdentifier, message, paginationMeta));
 

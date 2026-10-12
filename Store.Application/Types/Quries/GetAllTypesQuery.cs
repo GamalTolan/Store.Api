@@ -7,7 +7,7 @@ using Store.Domain.Reposirories;
 
 namespace Store.Application.Types.Quries;
 
-public class GetAllTypesQuery() : IQuery<Result<IReadOnlyList<GetAllTypesResponce>>>
+public class GetAllTypesQuery() : IQuery<Result<IReadOnlyList<GetAllTypesResponse>>>
 {
     
 }
