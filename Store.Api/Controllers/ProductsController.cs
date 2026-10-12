@@ -11,13 +11,13 @@ namespace Store.Api.Controllers
     {
 
         [HttpGet]
-        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllProductsResponce>>>> GetAll(CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllProductsResponse>>>> GetAll([FromQuery]GetPagedProductsQuery query,CancellationToken ct = default)
         {
-            var products = await sender.Send(new GetAllProductsQuery(), ct);
-            return FromResult(products);
+            var products = await sender.Send(query, ct);
+            return FromPagedResult(products, query.PageNumber, query.PageSize, "Products retrieved successfully.");
         }
         [HttpGet("{id:guid}")]
-        public async Task<ActionResult<ApiResponce<GetByIdProductResponce>>> GetbyId(Guid id, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<GetByIdProductResponse>>> GetbyId(Guid id, CancellationToken ct = default)
         {
             var product = await sender.Send(new GetByIdProductQuery(id), ct);
             return FromResult(product);

@@ -7,11 +7,11 @@ using Store.Domain.Reposirories;
 
 namespace Store.Application.Types.Quries.Handlers;
 
-public class GetAllTypesQueryHandler(IRepository<ProductType> repository) : IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponce>>>
+public class GetAllTypesQueryHandler(IRepository<ProductType> repository) : IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponse>>>
 {
-    public async Task<Result<IReadOnlyList<GetAllTypesResponce>>> Handle(GetAllTypesQuery query, CancellationToken ct = default)
+    public async Task<Result<IReadOnlyList<GetAllTypesResponse>>> Handle(GetAllTypesQuery query, CancellationToken ct = default)
     {
         var types =await repository.ListAsync(new TypesListSpecification(), ct);
-        return Result<IReadOnlyList<GetAllTypesResponce>>.Success(types);
+        return Result<IReadOnlyList<GetAllTypesResponse>>.Success(types);
     }
 }

@@ -4,11 +4,11 @@ using Store.Domain.Entities;
 
 namespace Store.Application.Products.Specifications;
 
-public class ProductsListSpecification : Specification<Product, GetAllProductsResponce>
+public class ProductsListSpecification : Specification<Product, GetAllProductsResponse>
 {
     public ProductsListSpecification()
     {
-        Query.Select(product => new GetAllProductsResponce(
+        Query.Select(product => new GetAllProductsResponse(
             product.Id,
             product.Name,
             product.Description,
@@ -16,7 +16,7 @@ public class ProductsListSpecification : Specification<Product, GetAllProductsRe
             product.Brand.Name,
             product.ProductType.Name,
             product.PictureUrl
-        )).OrderBy(p => p.CreatedAt).ThenBy(p => p.Price);
+        ));
 
 
 

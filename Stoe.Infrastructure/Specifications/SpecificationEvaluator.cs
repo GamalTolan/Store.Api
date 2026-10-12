@@ -29,7 +29,8 @@ public class SpecificationEvaluator
     IQueryable<T> inputQuery)
     where T : class
     {
-        var query = GetQuery((ISpecification<T>)specification, inputQuery);
+        
+        var query = GetQuery((ISpecification<T>)specification, inputQuery, true);
 
         if (specification.Selector is not null)
         {

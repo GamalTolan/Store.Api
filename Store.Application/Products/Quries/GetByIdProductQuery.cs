@@ -4,7 +4,7 @@ using Store.Domain.Common;
 
 namespace Store.Application.Products.Quries;
 
-public record GetByIdProductQuery(Guid Id) : IQuery<Result<GetByIdProductResponce>>
+public record GetByIdProductQuery(Guid Id) : IQuery<Result<GetByIdProductResponse>>
 {
 
 }

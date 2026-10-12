@@ -1,7 +1,6 @@
 ﻿namespace Store.Application.Products.Dtos;
 
-public record GetAllProductsResponce
-    (Guid Id,
+public record GetByIdProductResponse(Guid Id,
     string Name,
     string Description,
     decimal Price,

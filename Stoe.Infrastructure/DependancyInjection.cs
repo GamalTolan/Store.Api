@@ -26,7 +26,9 @@ public static class DependancyInjection
         service.AddHttpClient<ProductSeeder>();
         service.AddScoped<IDataSeeder, ProductSeeder>();
         service.AddScoped<DatabaseSeeder>();
-        service.AddScoped(typeof(IRepository<>), typeof(Reposatory<>));
+        service.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        service.AddScoped(typeof(IReadRepository<>), typeof(Repository<>));
+
         service.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return service;

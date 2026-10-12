@@ -1,19 +1,20 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
 using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Brands.Queries.Handlers;
 using Store.Application.Messaging;
-using Store.Application.Products;
 using Store.Application.Products.Dtos;
 using Store.Application.Products.Quries;
 using Store.Application.Products.Quries.Handlers;
+using Store.Application.Products.Validator;
 using Store.Application.Types.Dtos;
 using Store.Application.Types.Quries;
 using Store.Application.Types.Quries.Handlers;
 using Store.Domain.Common;
-using System.Reflection;
+using Store.Domain.Reposirories;
 
 namespace Store.Application;
 
@@ -26,13 +27,14 @@ public static class DependancyInjection
         service.AddSingleton(config);
         service.AddScoped<IMapper, ServiceMapper>();
         service.AddScoped<ISender, Sender>();
-        service.AddScoped<IQueryHandler<GetByIdProductQuery, Result<GetByIdProductResponce>>, GetByIdProductQueryHandler>();
-        service.AddScoped<IQueryHandler<GetAllProductsQuery, Result<IReadOnlyList<GetAllProductsResponce>>>, GetAllProductsQueryHandler>();
-        service.AddScoped<IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponce>>>, GetAllTypesQueryHandler>();
-        service.AddScoped<IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponce>>>,GetAllBrandsQueryHandler>();
-
+        service.AddScoped<IQueryHandler<GetByIdProductQuery, Result<GetByIdProductResponse>>, GetByIdProductQueryHandler>();
+        service.AddScoped<IQueryHandler<GetAllProductsQuery, Result<IReadOnlyList<GetAllProductsResponse>>>, GetAllProductsQueryHandler>();
+        service.AddScoped<IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponse>>>, GetAllTypesQueryHandler>();
+        service.AddScoped<IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponse>>>, GetAllBrandsQueryHandler>();
+        service.AddScoped<IQueryHandler<GetPagedProductsQuery, Result<PagedResult<GetAllProductsResponse>>>, GetPagedProductsQueryHandler>();
+        service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }
 
-  
+
 }

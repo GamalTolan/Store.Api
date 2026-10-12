@@ -10,7 +10,7 @@ using System.Text;
 
 namespace Store.Application.Products.Quries;
 
-public class GetAllProductsQuery() : IQuery<Result<IReadOnlyList<GetAllProductsResponce>>>
+public class GetAllProductsQuery() : IQuery<Result<IReadOnlyList<GetAllProductsResponse>>>
 { 
 
 }

@@ -7,13 +7,13 @@ using System.Text;
 
 namespace Store.Application.Brands.Specificartion;
 
-public class BrandsListSpecification :Specification<Brand, GetAllBrandsResponce>
+public class BrandsListSpecification :Specification<Brand, GetAllBrandsResponse>
 {
     public BrandsListSpecification()
     {
-        Query.Select(brand => new GetAllBrandsResponce(
+        Query.Select(brand => new GetAllBrandsResponse(
             brand.Id,
             brand.Name
-        )).OrderBy(b => b.Name);
+        ));
     }
 }
