@@ -37,8 +37,6 @@ public sealed class Result<TValue> : Result
     private Result(TValue? value , bool isSuccess, Error? error = null) :base(isSuccess, error)
     {
         Value = value;
-       
-        
     }
     public TValue? Value { get;  }
 
