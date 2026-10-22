@@ -5,7 +5,7 @@ using Store.Domain.Common;
 using Store.Domain.Entities;
 using Store.Domain.Reposirories;
 
-namespace Store.Application.Types.Quries.Handlers;
+namespace Store.Application.Types.Queries.Handlers;
 
 public class GetAllTypesQueryHandler(IRepository<ProductType> repository) : IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponse>>>
 {

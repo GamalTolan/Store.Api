@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Store.Application.Products.Quries.Handlers;
+namespace Store.Application.Products.Queries.Handlers;
 
 public class GetAllProductsQueryHandler(IRepository<Product> repository) : 
     IQueryHandler<GetAllProductsQuery,Result<IReadOnlyList<GetAllProductsResponse>>>

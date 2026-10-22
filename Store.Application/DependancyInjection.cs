@@ -5,14 +5,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Brands.Queries.Handlers;
+using Store.Application.Commons.Options;
 using Store.Application.Messaging;
 using Store.Application.Products.Dtos;
-using Store.Application.Products.Quries;
-using Store.Application.Products.Quries.Handlers;
+using Store.Application.Products.Queries;
+using Store.Application.Products.Queries.Handlers;
+using Store.Application.Products.Qureies;
 using Store.Application.Products.Validator;
 using Store.Application.Types.Dtos;
-using Store.Application.Types.Quries;
-using Store.Application.Types.Quries.Handlers;
+using Store.Application.Types.Queries;
+using Store.Application.Types.Queries.Handlers;
 using Store.Domain.Common;
 using Store.Domain.Reposirories;
 
@@ -32,6 +34,7 @@ public static class DependancyInjection
         service.AddScoped<IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponse>>>, GetAllTypesQueryHandler>();
         service.AddScoped<IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponse>>>, GetAllBrandsQueryHandler>();
         service.AddScoped<IQueryHandler<GetPagedProductsQuery, Result<PagedResult<GetAllProductsResponse>>>, GetPagedProductsQueryHandler>();
+       
         service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }

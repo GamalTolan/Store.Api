@@ -1,6 +1,8 @@
-﻿namespace Store.Application.Messaging;
+﻿using Store.Domain.Common;
 
-public interface ICommandHandler<TCommand> where TCommand : ICommand
+namespace Store.Application.Messaging;
+
+public interface ICommandHandler<TCommand,TResult> where TCommand : ICommand<TResult>
 {
-    Task HandleAsync(TCommand command, CancellationToken ct = default);
+    Task<TResult> HandleAsyn(TCommand command, CancellationToken ct = default);
 }
