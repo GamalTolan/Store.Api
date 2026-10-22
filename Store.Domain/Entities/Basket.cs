@@ -66,7 +66,11 @@ public class Basket
         item.SetQuantity(quantity);
         return Result.Success();
     }
-
+    public Result Clear()
+    {
+        Items.Clear();
+        return Result.Success();
+    }
     public Result Merge(Basket other)
     {
         if (other.BuyerId == BuyerId)
