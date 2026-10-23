@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using Store.Application.Products.Quries;
+using Store.Application.Products.Qureies;
 
 namespace Store.Application.Products.Validator;
 

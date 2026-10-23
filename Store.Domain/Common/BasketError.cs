@@ -117,4 +117,8 @@ public class BasketError
         Error.Failure(
             "Basket.TotalPriceOverflow",
             "Total price overflow for the given unit price and quantity.");
+    public static readonly Error AnonymousBuyerRequird =
+        Error.Failure(
+            "Basket.AnonymousBuyerRequerd",
+            "Anonymous Buyer Requerd");
 }

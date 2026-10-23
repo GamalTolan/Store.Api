@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Store.Application.Basket.Commands.Handlers;
 
-public class UpdateBasketItemQuantityCommandHandler(IBasketStore basketStore) : ICommandHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>
+public class UpdateBasketItemQuantityCommandHandler(IBasketStore basketStore) : ICommandHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>>
 {
     public async Task<Result<GetBasketResponse>> HandleAsyn(UpdateBasketItemQuantityCommand command, CancellationToken ct = default)
     {

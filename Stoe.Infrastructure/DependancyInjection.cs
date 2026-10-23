@@ -57,7 +57,7 @@ public static class DependancyInjection
         }
         services.AddHybridCache();
         services.AddScoped(typeof(ICachedAggregateStore<>),typeof(CachedAggregateStore<>));
-        services.AddScoped<IBaskertStore, HybirdBasketStore>();
+        services.AddScoped<IBasketStore, HybirdBasketStore>();
 
     }
 }

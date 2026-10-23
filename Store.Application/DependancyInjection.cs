@@ -2,6 +2,9 @@
 using Mapster;
 using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
+using Store.Application.Basket.Commands;
+using Store.Application.Basket.Commands.Handlers;
+using Store.Application.Basket.Dtos;
 using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Brands.Queries.Handlers;
@@ -34,7 +37,11 @@ public static class DependancyInjection
         service.AddScoped<IQueryHandler<GetAllTypesQuery, Result<IReadOnlyList<GetAllTypesResponse>>>, GetAllTypesQueryHandler>();
         service.AddScoped<IQueryHandler<GetAllBrandsQuery, Result<IReadOnlyList<GetAllBrandsResponse>>>, GetAllBrandsQueryHandler>();
         service.AddScoped<IQueryHandler<GetPagedProductsQuery, Result<PagedResult<GetAllProductsResponse>>>, GetPagedProductsQueryHandler>();
-       
+        service.AddScoped<ICommandHandler<AddBasketItemCommand, Result<GetBasketResponse>>, AddBasketItemCommandHandler>();
+        service.AddScoped<ICommandHandler<ClearBasketCommand, Result<GetBasketResponse>>, ClearBasketCommandHandler>();
+        service.AddScoped<ICommandHandler<MergeBasketCommand, Result<GetBasketResponse>>, MergeBasketCommandHandler>();
+        service.AddScoped<ICommandHandler<RemoveBasketItemeCommand, Result<GetBasketResponse>>, RemoveBasketItemeCommandHandler>();
+        service.AddScoped<ICommandHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>>, UpdateBasketItemQuantityCommandHandler>();
         service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }
