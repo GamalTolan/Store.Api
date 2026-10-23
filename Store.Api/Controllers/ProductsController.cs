@@ -2,7 +2,7 @@
 using Store.Api.Models;
 using Store.Application.Messaging;
 using Store.Application.Products.Dtos;
-using Store.Application.Products.Quries;
+using Store.Application.Products.Qureies;
 
 namespace Store.Api.Controllers
 {
@@ -11,7 +11,7 @@ namespace Store.Api.Controllers
     {
 
         [HttpGet]
-        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllProductsResponse>>>> GetAll([FromQuery]GetPagedProductsQuery query,CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllProductsResponse>>>> GetAll([FromQuery] GetPagedProductsQuery query, CancellationToken ct = default)
         {
             var products = await sender.Send(query, ct);
             return FromPagedResult(products, query.PageNumber, query.PageSize, "Products retrieved successfully.");
