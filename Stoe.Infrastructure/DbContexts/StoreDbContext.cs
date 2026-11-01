@@ -11,11 +11,12 @@ public class StoreDbContext : DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(StoreDbContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(StoreDbContext).Assembly, type => type.Namespace == "Store.Infrastructure.Configurations");
         base.OnModelCreating(modelBuilder);
     }
 
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductType> Types => Set<ProductType>();
     public DbSet<Brand> Brands => Set<Brand>(); 
+    public DbSet<UserAddress> UserAddresses  => Set<UserAddress>(); 
 }

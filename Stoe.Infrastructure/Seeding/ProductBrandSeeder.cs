@@ -4,7 +4,7 @@ using Store.Infrastructure.Seeding.Data.Models;
 
 namespace Store.Infrastructure.Seeding;
 
-public class BroductBrandSeeder(StoreDbContext context) : IDataSeeder
+public class ProductBrandSeeder(StoreDbContext context) : IDataSeeder
 {
     public int Order => 1;
 

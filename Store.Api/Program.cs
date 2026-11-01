@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using Store.Application;
 using Store.Infrastructure;
 using Store.Infrastructure.DbContexts;
@@ -10,9 +9,7 @@ namespace Store.Api
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-
-            builder.Services.AddPresentation();
+            builder.Services.AddPresentation(builder.Configuration);
             builder.Services.AddInfrastructure(builder.Configuration);
             builder.Services.AddApplication();
             var app = builder.Build();
@@ -23,7 +20,7 @@ namespace Store.Api
                 await using var scope = app.Services.CreateAsyncScope();
                 var dbSeed = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
                 var context = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-                await context.Database.MigrateAsync();
+                //await context.Database.MigrateAsync();
                 await dbSeed.SeedAllAsync();
             }
 
@@ -41,6 +38,7 @@ namespace Store.Api
             app.UseAuthorization();
             app.MapControllers();
             app.Run();
+
         }
 
 
