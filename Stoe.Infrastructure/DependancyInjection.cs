@@ -1,8 +1,11 @@
 ﻿using FluentValidation;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using StackExchange.Redis;
+using Store.Application.Commons.Interfaces;
 using Store.Application.Commons.Options;
 using Store.Application.Commons.Settings;
 using Store.Domain.Reposirories;
@@ -10,6 +13,7 @@ using Store.Domain.Repositories;
 using Store.Infrastructure.Caching;
 using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Identity;
+using Store.Infrastructure.Identity.Email;
 using Store.Infrastructure.Interceptors;
 using Store.Infrastructure.Repositories;
 using Store.Infrastructure.Seeding;
@@ -48,7 +52,12 @@ public static class DependancyInjection
         service.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         service.AddScoped(typeof(IReadRepository<>), typeof(Repository<>));
         service.AddScoped<IUnitOfWork, UnitOfWork>();
+        service.AddScoped<IIdentityService, IdentityService>();
+        service.AddScoped<ICurrentUserService, CurrentUserService>();
+        
+
         AddBasketCache(service, configuration);
+        AddEmailServices(service, configuration);
 
         return service;
     }
@@ -73,5 +82,29 @@ public static class DependancyInjection
         services.AddScoped(typeof(ICachedAggregateStore<>),typeof(CachedAggregateStore<>));
         services.AddScoped<IBasketStore, HybirdBasketStore>();
 
+    }
+    private static void AddEmailServices( IServiceCollection services, IConfiguration configuration)
+    {
+        var redisConnection = configuration.GetConnectionString("Redis");
+
+        if (string.IsNullOrWhiteSpace(redisConnection))
+            throw new InvalidOperationException(
+                "Redis connection string is required for OTP storage.");
+
+        services.AddSingleton<IConnectionMultiplexer>(
+            _ => ConnectionMultiplexer.Connect(redisConnection));
+
+        services.Configure<EmailSettings>(
+            configuration.GetSection(EmailSettings.SectionName));
+
+        services.Configure<EmailVerificationSettings>(
+            configuration.GetSection(EmailVerificationSettings.SectionName));
+
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddSingleton<IOtpGenerator, OtpGenerator>();
+
+        services.AddScoped<
+            IEmailVerificationCodeStore,
+            HybridEmailVerificationCodeStore>();
     }
 }
