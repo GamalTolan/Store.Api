@@ -51,6 +51,7 @@ public static class DependancyInjection
                 ClockSkew = TimeSpan.Zero
             };
         });
+        services.AddHttpContextAccessor();
         services.AddAuthorization();
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
