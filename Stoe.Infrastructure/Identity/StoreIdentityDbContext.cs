@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Store.Domain.Entities;
 namespace Store.Infrastructure.Identity;
 
 public class StoreIdentityDbContext(DbContextOptions<StoreIdentityDbContext> options) :
@@ -10,4 +11,5 @@ public class StoreIdentityDbContext(DbContextOptions<StoreIdentityDbContext> opt
         builder.ApplyConfigurationsFromAssembly(typeof(StoreIdentityDbContext).Assembly, type => type.Namespace == "Store.Infrastructure.Identity");
         base.OnModelCreating(builder);
     }
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 }

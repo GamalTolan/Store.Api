@@ -1,6 +1,4 @@
-﻿using FluentValidation;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -29,7 +27,7 @@ public static class DependancyInjection
         {
             options
                 .UseSqlServer(configuration.GetConnectionString("DefaultConnection"),
-                sql=>sql.MigrationsHistoryTable("__ApplicationMigrationHistory"))
+                sql => sql.MigrationsHistoryTable("__ApplicationMigrationHistory"))
                 .EnableSensitiveDataLogging()
                 .AddInterceptors(serviceProvider.GetRequiredService<SoftDeleteInterceptor>());
         });
@@ -37,7 +35,7 @@ public static class DependancyInjection
         {
             options
                 .UseSqlServer(configuration.GetConnectionString("DefaultConnection"),
-                sql=>sql.MigrationsHistoryTable("__IdentityMigrationHistory"))
+                sql => sql.MigrationsHistoryTable("__IdentityMigrationHistory"))
                 .EnableSensitiveDataLogging()
                 .AddInterceptors(serviceProvider.GetRequiredService<SoftDeleteInterceptor>());
         });
@@ -54,7 +52,7 @@ public static class DependancyInjection
         service.AddScoped<IUnitOfWork, UnitOfWork>();
         service.AddScoped<IIdentityService, IdentityService>();
         service.AddScoped<ICurrentUserService, CurrentUserService>();
-        
+        service.AddScoped<IRefreshTokenService, RefreshTokenService>();
 
         AddBasketCache(service, configuration);
         AddEmailServices(service, configuration);
@@ -62,7 +60,7 @@ public static class DependancyInjection
         return service;
     }
 
-    private static void AddBasketCache(IServiceCollection services ,IConfiguration configuration)
+    private static void AddBasketCache(IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<CacheEntryPolicy>("Basket")
         .Bind(configuration.GetSection("CachedAggregate:Basket"))
@@ -79,11 +77,11 @@ public static class DependancyInjection
             });
         }
         services.AddHybridCache();
-        services.AddScoped(typeof(ICachedAggregateStore<>),typeof(CachedAggregateStore<>));
+        services.AddScoped(typeof(ICachedAggregateStore<>), typeof(CachedAggregateStore<>));
         services.AddScoped<IBasketStore, HybirdBasketStore>();
 
     }
-    private static void AddEmailServices( IServiceCollection services, IConfiguration configuration)
+    private static void AddEmailServices(IServiceCollection services, IConfiguration configuration)
     {
         var redisConnection = configuration.GetConnectionString("Redis");
 
