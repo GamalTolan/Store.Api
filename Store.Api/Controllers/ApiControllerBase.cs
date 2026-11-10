@@ -10,14 +10,14 @@ namespace Store.Api.Controllers;
 public class ApiControllerBase : ControllerBase
 {
 
-    protected ActionResult<ApiResponce<IReadOnlyList<T>>> FromPagedResult<T>(Result<PagedResult<T>> result , int pageNumber , int pageSize ,string successMessage)
+    protected ActionResult<ApiResponse<IReadOnlyList<T>>> FromPagedResult<T>(Result<PagedResult<T>> result , int pageNumber , int pageSize ,string successMessage)
      => result.IsSuccess ?
-        Sucess(result.Value.Items, successMessage, new PaginationMeta(pageNumber, pageSize, result.Value.TotalCount))
+        Success(result.Value.Items, successMessage, new PaginationMeta(pageNumber, pageSize, result.Value.TotalCount))
         : Problem(result);
 
-    protected ActionResult<ApiResponce<T>> Sucess<T>(T data, string? message = null, PaginationMeta? paginationMeta = null)
+    protected ActionResult<ApiResponse<T>> Success<T>(T data, string? message = null, PaginationMeta? paginationMeta = null)
     {
-        return Ok(ApiResponce<T>.Ok(data, HttpContext.TraceIdentifier, message, paginationMeta));
+        return Ok(ApiResponse<T>.Ok(data, HttpContext.TraceIdentifier, message, paginationMeta));
 
     }
 
@@ -73,9 +73,20 @@ public class ApiControllerBase : ControllerBase
 
     }
    
-    protected ActionResult <ApiResponce<T>> FromResult<T>(Result<T> result, string? message =null ,PaginationMeta? paginationMeta = null)
+    protected ActionResult <ApiResponse<T>> FromResult<T>(Result<T> result, string? message =null ,PaginationMeta? paginationMeta = null)
     {
-        return result.IsSuccess ? Sucess<T>(result.Value, message, paginationMeta) : Problem(result);
+        return result.IsSuccess ? Success<T>(result.Value, message, paginationMeta) : Problem(result);
+    }
+    protected ActionResult<ApiResponse> FromResult(
+    Result result,
+    string? message = null)
+    {
+        if (result.IsFailure)
+            return Problem(result);
+
+        return Ok(ApiResponse.Ok(
+            HttpContext.TraceIdentifier,
+            message));
     }
 
 }

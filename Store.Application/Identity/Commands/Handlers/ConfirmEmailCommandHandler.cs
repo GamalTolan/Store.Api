@@ -9,7 +9,7 @@ public sealed class ConfirmEmailCommandHandler(
     IEmailVerificationCodeStore codeStore)
     : ICommandHandler<ConfirmEmailCommand, Result>
 {
-    public async Task<Result> HandleAsyn(
+    public async Task<Result> HandleAsync(
         ConfirmEmailCommand command,
         CancellationToken ct = default)
     {

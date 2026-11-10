@@ -10,7 +10,7 @@ namespace Store.Api.Controllers;
 public class TypesController(ISender sender) : ApiControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<ApiResponce<IReadOnlyList<GetAllTypesResponse>>>> GetAll(CancellationToken ct = default)
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllTypesResponse>>>> GetAll(CancellationToken ct = default)
     {
         var types = await sender.Send(new GetAllTypesQuery(), ct);
         return FromResult(types);

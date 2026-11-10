@@ -15,56 +15,66 @@ public sealed class RegisterCommandHandler(
     IOptions<EmailVerificationSettings> emailSettings)
     : ICommandHandler<RegisterCommand, Result<EmailSentResponse>>
 {
+    public const string RegisteredMessage =
+       "Registration successful. A verification code was sent to your email. Confirm your email before logging in.";
+    public const string UnconfirmedResendMessage =
+        "This email is registered but not confirmed. A new verification code was sent to your email.";
     private readonly EmailVerificationSettings _settings = emailSettings.Value;
 
-    public async Task<Result<EmailSentResponse>> HandleAsyn(
+    public async Task<Result<EmailSentResponse>> HandleAsync(
         RegisterCommand command,
         CancellationToken ct = default)
     {
+        var email = command.Email.Trim();
+        var existing = await identityService.GetUserByEmailAsync(email, ct);
+        if (existing.IsSuccess)
+        {
+            if (await identityService.IsEmailConfarmed(email, ct))
+                return Result<EmailSentResponse>.Failure(IdentityErrors.EmailAlreadyExists);
 
+            return await SendVerificationAsync(
+                email,
+                verificationCodeResent: true,
+                UnconfirmedResendMessage,
+                ct);
+        }
         var createResult = await identityService.CreateUserAsync(
-            command.Email,
-            command.Password,
-            command.DisplayName,
-            ct);
+           email,
+           command.Password,
+           command.DisplayName,
+           ct);
 
         if (createResult.IsFailure)
-            return Result<EmailSentResponse>.Failure(createResult.Error!);
+            return Result<EmailSentResponse>.Failure(createResult.Error);
 
-        //  Generate OTP.
-        var otp = otpGenerator.GenerateOtp();
-
-        // Save OTP in cache.
-        await codeStore.SaveCodeAsync(
-            command.Email,
-            otp,
+        return await SendVerificationAsync(
+            email,
+            verificationCodeResent: false,
+            RegisteredMessage,
             ct);
 
-        
-        var emailBody = $"""
-            Welcome to Store! Please verify your email address by using the following verification code:
-            {otp}
-            Your verification code will expire in {_settings.ExpirationMinutes} minutes.
-            """;
 
-        // Send verification email.
-        var emailResult = await emailSender.SendAsync(
-            command.Email,
-            "Verify your email - Store",
-            emailBody,
+    }
+    private async Task<Result<EmailSentResponse>> SendVerificationAsync(
+        string email,
+        bool verificationCodeResent,
+        string message,
+        CancellationToken ct)
+    {
+        var code = otpGenerator.GenerateOtp();
+
+        await codeStore.SaveCodeAsync(email, code, ct);
+
+        var sendResult = await emailSender.SendAsync(
+            email,
+            "Confirm your ECommerce account",
+            $"Your verification code is: {code}\n\nThis code expires in {_settings.ExpirationMinutes} minutes.\n\nYou cannot sign in until you confirm this email.",
             ct);
 
-        if (emailResult.IsFailure)
-        {
-            await codeStore.RemoveCodeAsync(command.Email, ct);
-
-            return Result<EmailSentResponse>.Failure(emailResult.Error!);
-        }
+        if (sendResult.IsFailure)
+            return Result<EmailSentResponse>.Failure(sendResult.Error);
 
         return Result<EmailSentResponse>.Success(
-            new EmailSentResponse(
-                Email: command.Email,
-                VerificationCodeResent: false,
-                Message: "Registration successful. Please check your email for the verification code."));
+            new EmailSentResponse(email, verificationCodeResent, message));
     }
 }

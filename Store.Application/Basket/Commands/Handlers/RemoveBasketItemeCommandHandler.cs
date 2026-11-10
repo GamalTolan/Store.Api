@@ -10,7 +10,7 @@ namespace Store.Application.Basket.Commands.Handlers;
 
 public class RemoveBasketItemeCommandHandler(IBasketStore basketStore) : ICommandHandler<RemoveBasketItemeCommand, Result<GetBasketResponse>>
 {
-    public async Task<Result<GetBasketResponse>> HandleAsyn(RemoveBasketItemeCommand command, CancellationToken ct = default)
+    public async Task<Result<GetBasketResponse>> HandleAsync(RemoveBasketItemeCommand command, CancellationToken ct = default)
     {
         var basket = await basketStore.GetOrCreateAsync(command.BuyerId, ct);
         var removeResult = basket.RemoveItem(command.ProductId);

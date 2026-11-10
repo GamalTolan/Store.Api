@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Store.Api.Middlewares;
 using Store.Application.Commons.Settings;
 using Store.Infrastructure.Identity;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -54,7 +56,24 @@ public static class DependancyInjection
         services.AddHttpContextAccessor();
         services.AddAuthorization();
         services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen();
+        services.AddSwaggerGen(options =>
+        {
+            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Enter your JWT Access Token."
+            });
+
+            options.AddSecurityRequirement(document=> new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+            });
+        });
+
         return services;
     }
 }

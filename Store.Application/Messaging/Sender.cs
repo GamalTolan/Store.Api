@@ -13,7 +13,7 @@ namespace Store.Application.Messaging
             var handlerType = typeof(ICommandHandler<,>).MakeGenericType(commandType, typeof(TResult));
             var handler = serviceProvider.GetRequiredService(handlerType);
 
-            var handle = handlerType.GetMethod(nameof(ICommandHandler<ICommand<TResult>, TResult>.HandleAsyn))
+            var handle = handlerType.GetMethod(nameof(ICommandHandler<ICommand<TResult>, TResult>.HandleAsync))
                 ?? throw new InvalidOperationException($"HandleAsyn not found for {commandType.Name}");
 
             return (Task<TResult>)handle.Invoke(handler, new object[] { command, ct })!;

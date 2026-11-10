@@ -16,7 +16,7 @@ public class BasketController(ISender sender) : ApiControllerBase
 
     // GET api/basket
     [HttpGet]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> Get(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Get(
         [FromServices] IBasketStore basketStore,
         CancellationToken ct)
     {
@@ -25,14 +25,14 @@ public class BasketController(ISender sender) : ApiControllerBase
 
         var basket = await basketStore.GetOrCreateAsync(buyerId, ct);
 
-        return Sucess(
+        return Success(
             GetBasketResponse.From(basket),
             "Basket retrieved successfully");
     }
 
     // POST api/basket/items
     [HttpPost("items")]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> AddItem(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> AddItem(
         [FromBody] AddItemRequest request,
         CancellationToken ct)
     {
@@ -51,7 +51,7 @@ public class BasketController(ISender sender) : ApiControllerBase
 
     // PUT api/basket/items/{productId}
     [HttpPut("items/{productId:guid}")]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> UpdateQuantity(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> UpdateQuantity(
         Guid productId,
         [FromBody] UpdateQuantityRequest request,
         CancellationToken ct)
@@ -71,7 +71,7 @@ public class BasketController(ISender sender) : ApiControllerBase
 
     // DELETE api/basket/items/{productId}
     [HttpDelete("items/{productId:guid}")]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> RemoveItem(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> RemoveItem(
         Guid productId,
         CancellationToken ct)
     {
@@ -89,7 +89,7 @@ public class BasketController(ISender sender) : ApiControllerBase
 
     // DELETE api/basket
     [HttpDelete]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> Clear(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Clear(
         CancellationToken ct)
     {
         if (!TryGetBuyerId(out var buyerId))
@@ -104,7 +104,7 @@ public class BasketController(ISender sender) : ApiControllerBase
 
     // POST api/basket/merge
     [HttpPost("merge")]
-    public async Task<ActionResult<ApiResponce<GetBasketResponse>>> Merge(
+    public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Merge(
         CancellationToken ct)
     {
         var userId = GetAuthenticatedUserId();

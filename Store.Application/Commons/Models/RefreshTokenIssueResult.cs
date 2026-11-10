@@ -7,4 +7,4 @@ namespace Store.Application.Commons.Models;
 public sealed record RefreshTokenIssueResult(
     Guid UserId,
     string Token,
-    DateTimeOffset ExpiresAtUtc);
+    DateTime ExpiresAt);

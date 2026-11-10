@@ -10,7 +10,7 @@ namespace Store.Application.Basket.Commands.Handlers;
 
 public class UpdateBasketItemQuantityCommandHandler(IBasketStore basketStore) : ICommandHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>>
 {
-    public async Task<Result<GetBasketResponse>> HandleAsyn(UpdateBasketItemQuantityCommand command, CancellationToken ct = default)
+    public async Task<Result<GetBasketResponse>> HandleAsync(UpdateBasketItemQuantityCommand command, CancellationToken ct = default)
     {
         var basket = await basketStore.GetOrCreateAsync(command.BuyerId, ct);
 

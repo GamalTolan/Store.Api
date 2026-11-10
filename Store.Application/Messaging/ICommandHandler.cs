@@ -4,5 +4,5 @@ namespace Store.Application.Messaging;
 
 public interface ICommandHandler<TCommand,TResult> where TCommand : ICommand<TResult>
 {
-    Task<TResult> HandleAsyn(TCommand command, CancellationToken ct = default);
+    Task<TResult> HandleAsync(TCommand command, CancellationToken ct = default);
 }

@@ -13,7 +13,7 @@ namespace Store.Application.Basket.Commands.Handlers;
 
 public class AddBasketItemCommandHandler(IRepository<Product> productRepo, IBasketStore basketStore) : ICommandHandler<AddBasketItemCommand, Result<GetBasketResponse>>
 {
-    public async Task<Result<GetBasketResponse>> HandleAsyn(AddBasketItemCommand command, CancellationToken ct = default)
+    public async Task<Result<GetBasketResponse>> HandleAsync(AddBasketItemCommand command, CancellationToken ct = default)
     {
         var product = await productRepo
              .FirstOrDefultAsync(new ProductForBasketSpecification(command.ProductId), ct);
