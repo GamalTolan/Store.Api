@@ -9,6 +9,6 @@ public sealed record AuthResponse(
     string Email,
     string? DisplayName,
     string AccessToken,
-    DateTimeOffset ExpiresAtUtc,
+    DateTime ExpiresAtUtc,
     string RefreshToken,
-    DateTimeOffset RefreshTokenExpiresAtUtc);
+    DateTime RefreshTokenExpiresAtUtc);

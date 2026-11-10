@@ -7,7 +7,7 @@ namespace Store.Application.Basket.Commands.Handlers;
 
 public class MergeBasketCommandHandler(IBasketStore basketStore) : ICommandHandler<MergeBasketCommand, Result<GetBasketResponse>>
 {
-    public async Task<Result<GetBasketResponse>> HandleAsyn(MergeBasketCommand command, CancellationToken ct = default)
+    public async Task<Result<GetBasketResponse>> HandleAsync(MergeBasketCommand command, CancellationToken ct = default)
     {
         if (command.AnonymousBuyerId == Guid.Empty)
             return Result<GetBasketResponse>.Failure(BasketError.AnonymousBuyerRequird);

@@ -53,6 +53,7 @@ public static class DependancyInjection
         service.AddScoped<IIdentityService, IdentityService>();
         service.AddScoped<ICurrentUserService, CurrentUserService>();
         service.AddScoped<IRefreshTokenService, RefreshTokenService>();
+        service.AddScoped<ITokenGenerator, JwtTokenGenerator>();
 
         AddBasketCache(service, configuration);
         AddEmailServices(service, configuration);

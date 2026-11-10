@@ -9,6 +9,9 @@ using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Brands.Queries.Handlers;
 using Store.Application.Commons.Options;
+using Store.Application.Identity.Commands;
+using Store.Application.Identity.Commands.Handlers;
+using Store.Application.Identity.Dtos;
 using Store.Application.Messaging;
 using Store.Application.Products.Dtos;
 using Store.Application.Products.Queries;
@@ -42,6 +45,13 @@ public static class DependancyInjection
         service.AddScoped<ICommandHandler<MergeBasketCommand, Result<GetBasketResponse>>, MergeBasketCommandHandler>();
         service.AddScoped<ICommandHandler<RemoveBasketItemeCommand, Result<GetBasketResponse>>, RemoveBasketItemeCommandHandler>();
         service.AddScoped<ICommandHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>>, UpdateBasketItemQuantityCommandHandler>();
+        service.AddScoped<ICommandHandler<LoginCommand, Result<AuthResponse>>, LoginCommandHandler>();
+        service.AddScoped<ICommandHandler<RegisterCommand, Result<EmailSentResponse>>, RegisterCommandHandler>();
+        service.AddScoped<ICommandHandler<RefreshTokenCommand, Result<AuthResponse>>, RefreshTokenCommandHandler>();
+        service.AddScoped<ICommandHandler<LogoutCommand, Result>, LogoutCommandHandler>();
+        service.AddScoped<ICommandHandler<ConfirmEmailCommand, Result>, ConfirmEmailCommandHandler>();
+        service.AddScoped<ICommandHandler<AddUserAddressCommand, Result<UserAddressResponse>>, AddUserAddressCommandHandler>();
+        service.AddScoped<ICommandHandler<UpdateProfileCommand,Result<UserProfileResponse>>,UpdateProfileCommandHandler>();
         service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }

@@ -2,29 +2,45 @@
 
 namespace Store.Api.Models;
 
-public class ApiResponce<T>
+public class ApiResponse
 {
-    public bool Sucess { get; set; } = true;
+    public bool Success { get; set; } = true;
     public string? Message { get; set; }
-    public T? Data { get; set; }
     public ApiMeta Meta { get; set; } = new();
 
-    public static ApiResponce<T> Ok( T data, string traceId, string? message = null, PaginationMeta? paginationMeta = null)
+    public static ApiResponse Ok(string traceId, string? message = null)
     {
-        return new ApiResponce<T>
+        return new ApiResponse
         {
-            Sucess = true,
+            Success = true,
+            Message = message,
+            Meta = new ApiMeta { TraceId = traceId }
+        };
+    }
+}
+
+public class ApiResponse<T> : ApiResponse
+{
+    public T? Data { get; set; }
+
+    public static ApiResponse<T> Ok(
+        T? data,
+        string traceId,
+        string? message = null,
+        PaginationMeta? paginationMeta = null)
+    {
+        return new ApiResponse<T>
+        {
+            Success = true,
             Data = data,
+            Message = message,
             Meta = new ApiMeta
             {
                 TraceId = traceId,
                 PaginationMeta = paginationMeta
-            },
-            Message = message
-
+            }
         };
     }
-
 }
 public class ApiMeta()
 {
@@ -53,7 +69,7 @@ public class PaginationMeta
         Page = page;
         PageSize = pageSize;
         TotalCount = totalCount;
-        TotalPages = totalCount == 0
+        TotalPages = totalCount == 0  
             ? 0
             : (int)Math.Ceiling(totalCount / (double)pageSize);
     }

@@ -14,7 +14,7 @@ public class AddUserAddressCommandHandler
     (ICurrentUserService currentUser, IRepository<UserAddress> addressRepo , IUnitOfWork unitOfWork)
     : ICommandHandler<AddUserAddressCommand, Result<UserAddressResponse>>
 {
-    public async Task<Result<UserAddressResponse>> HandleAsyn(AddUserAddressCommand command, CancellationToken ct = default)
+    public async Task<Result<UserAddressResponse>> HandleAsync(AddUserAddressCommand command, CancellationToken ct = default)
     {
        var userId = currentUser.Id;
         if (userId == Guid.Empty)
