@@ -17,7 +17,7 @@ public class Basket
         BuyerId = buyerId;
         Items = items;
     }
-    [JsonConstructor]
+ 
     private Basket(Guid buyerId)
     {
         BuyerId = buyerId;

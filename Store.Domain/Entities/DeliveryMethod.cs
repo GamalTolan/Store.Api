@@ -1,0 +1,70 @@
+﻿using Store.Domain.Common;
+
+namespace Store.Domain.Entities;
+
+public class DeliveryMethod : BaseEntity
+{
+    public const int MaxNameLength = 100;
+    public const int MaxDescriptionLength = 500;
+    public const int MaxDeliveryTimeLength = 100;
+
+    private DeliveryMethod()
+    {
+    }
+
+    public string Name { get; private set; } = null!;
+    public string? Description { get; private set; }
+    public decimal Price { get; private set; }
+    public string EstimatedDeliveryTime { get; private set; } = null!;
+    public bool IsAvailable { get; private set; }
+    public int DisplayOrder { get; private set; }
+    public ICollection<Order> Orders { get; private set; } = [];
+
+    public static Result<DeliveryMethod> Create(Guid id, string name, decimal price, string estimatedDeliveryTime, int displayOrder = 0, string? description = null, bool isAvailable = true)
+    {
+        if (id == Guid.Empty)
+            return Result<DeliveryMethod>.Failure(DeliveryMethodErrors.InvalidId);
+
+        if (string.IsNullOrWhiteSpace(name))
+            return Result<DeliveryMethod>.Failure(DeliveryMethodErrors.InvalidName);
+
+        if (name.Trim().Length > MaxNameLength)
+            return Result<DeliveryMethod>.Failure(DeliveryMethodErrors.NameTooLong);
+
+        if (price < 0)
+            return Result<DeliveryMethod>.Failure(DeliveryMethodErrors.InvalidPrice);
+
+        if (string.IsNullOrWhiteSpace(estimatedDeliveryTime))
+            return Result<DeliveryMethod>.Failure(DeliveryMethodErrors.InvalidDeliveryTime);
+
+        var deliveryMethod = new DeliveryMethod
+        {
+            Id = id,
+            Name = name.Trim(),
+            Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim(),
+            Price = price,
+            EstimatedDeliveryTime = estimatedDeliveryTime,
+            IsAvailable = isAvailable,
+            DisplayOrder = displayOrder
+        };
+        return Result<DeliveryMethod>.Success(deliveryMethod);
+    }
+    public Result Update(string name, decimal price, string estimatedDeliveryTime, int displayOrder = 0, string? description = null, bool isAvailable = true)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return Result.Failure(DeliveryMethodErrors.InvalidName);
+        if (name.Trim().Length > MaxNameLength)
+            return Result.Failure(DeliveryMethodErrors.NameTooLong);
+        if (price < 0)
+            return Result.Failure(DeliveryMethodErrors.InvalidPrice);
+        if (string.IsNullOrWhiteSpace(estimatedDeliveryTime))
+            return Result.Failure(DeliveryMethodErrors.InvalidDeliveryTime);
+        Name = name.Trim();
+        Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+        Price = price;
+        EstimatedDeliveryTime = estimatedDeliveryTime;
+        IsAvailable = isAvailable;
+        DisplayOrder = displayOrder;
+        return Result.Success();
+    }
+}
