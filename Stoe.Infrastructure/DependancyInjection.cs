@@ -26,8 +26,7 @@ public static class DependancyInjection
         service.AddDbContext<StoreDbContext>((serviceProvider, options) =>
         {
             options
-                .UseSqlServer(configuration.GetConnectionString("DefaultConnection"),
-                sql => sql.MigrationsHistoryTable("__ApplicationMigrationHistory"))
+                .UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
                 .EnableSensitiveDataLogging()
                 .AddInterceptors(serviceProvider.GetRequiredService<SoftDeleteInterceptor>());
         });

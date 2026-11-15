@@ -1,6 +1,6 @@
 ﻿namespace Store.Domain.Common;
 
-public sealed record Error(string Code , string ErrorMessage ,ErrorType ErrorType)
+public record Error(string Code , string ErrorMessage ,ErrorType ErrorType)
 {
     public static Error Validation(string code, string message)
         => new(code, message, ErrorType.Validation);
