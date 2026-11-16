@@ -43,6 +43,7 @@ public static class DependancyInjection
         service.AddScoped<IDataSeeder, ProductTypeSeeder>();
         service.AddScoped<IDataSeeder, ProductSeeder>();
         service.AddScoped<IDataSeeder, IdentitySeeder>();
+        service.AddScoped<IDataSeeder, DeliveryMethodSeeder>();
         service.AddHttpClient<ProductSeeder>();
         service.AddScoped<DatabaseSeeder>();
         service.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));

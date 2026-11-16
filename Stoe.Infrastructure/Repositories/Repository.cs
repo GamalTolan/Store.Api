@@ -53,5 +53,15 @@ namespace Store.Infrastructure.Repositories
         public void Delete(T entity)
         => _dbSet.Remove(entity);
 
+        public  async Task<T?> GetByIdAsync(Guid id, CancellationToken ct = default)
+        {
+           return await _dbSet.FindAsync(id ,ct);  
+        }
+        
+
+        public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct = default)
+        {
+            return await _dbSet.AsNoTracking().ToListAsync();
+        }
     }
 }

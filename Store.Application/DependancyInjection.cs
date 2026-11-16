@@ -9,6 +9,11 @@ using Store.Application.Brands.Dtos;
 using Store.Application.Brands.Queries;
 using Store.Application.Brands.Queries.Handlers;
 using Store.Application.Commons.Options;
+using Store.Application.DeliveryMethods.Commands;
+using Store.Application.DeliveryMethods.Commands.Handlers;
+using Store.Application.DeliveryMethods.Dtos;
+using Store.Application.DeliveryMethods.Queries;
+using Store.Application.DeliveryMethods.Queries.Handlers;
 using Store.Application.Identity.Commands;
 using Store.Application.Identity.Commands.Handlers;
 using Store.Application.Identity.Dtos;
@@ -52,6 +57,11 @@ public static class DependancyInjection
         service.AddScoped<ICommandHandler<ConfirmEmailCommand, Result>, ConfirmEmailCommandHandler>();
         service.AddScoped<ICommandHandler<AddUserAddressCommand, Result<UserAddressResponse>>, AddUserAddressCommandHandler>();
         service.AddScoped<ICommandHandler<UpdateProfileCommand,Result<UserProfileResponse>>,UpdateProfileCommandHandler>();
+        service.AddScoped<IQueryHandler<GetDeliveryMethodByIdQuery, Result<DeliveryMethodResponse>>, GetDeliveryMethodByIdQueryHandler>();
+        service.AddScoped<IQueryHandler<GetDeliveryMethodsQuery, Result<IReadOnlyList<DeliveryMethodResponse>>>, GetDeliveryMethodsQueryHandler>();
+        service.AddScoped<ICommandHandler<CreateDeliveryMethodCommand, Result<DeliveryMethodResponse>>, CreateDeliveryMethodCommandHandler>();
+        service.AddScoped<ICommandHandler<DeleteDeliveryMethodCommand, Result>, DeleteDeliveryMethodCommandHandler>();
+        service.AddScoped<ICommandHandler<UpdateDeliveryMethodCommand, Result<DeliveryMethodResponse>>, UpdateDeliveryMethodCommandHandler>();
         service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }
