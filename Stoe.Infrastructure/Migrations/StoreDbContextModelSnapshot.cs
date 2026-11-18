@@ -44,7 +44,7 @@ namespace Store.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Brands");
+                    b.ToTable("Brands", (string)null);
                 });
 
             modelBuilder.Entity("Store.Domain.Entities.DeliveryMethod", b =>
@@ -250,7 +250,7 @@ namespace Store.Infrastructure.Migrations
 
                     b.HasIndex("ProductTypeId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("Store.Domain.Entities.ProductType", b =>
@@ -275,7 +275,7 @@ namespace Store.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Types");
+                    b.ToTable("Types", (string)null);
                 });
 
             modelBuilder.Entity("Store.Domain.Entities.UserAddress", b =>
@@ -383,7 +383,7 @@ namespace Store.Infrastructure.Migrations
 
                             b1.HasIndex("ProductId");
 
-                            b1.ToTable("OrderItems");
+                            b1.ToTable("OrderItems", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("OrderItemId");

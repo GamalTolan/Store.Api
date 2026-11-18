@@ -9,9 +9,9 @@ namespace Store.Application.DeliveryMethods.Queries.Handlers;
 
 public class GetDeliveryMethodByIdQueryHandler(IReadRepository<DeliveryMethod> repository) : IQueryHandler<GetDeliveryMethodByIdQuery, Result<DeliveryMethodResponse>>
 {
-    public async Task<Result<DeliveryMethodResponse>> Handle(Queries.GetDeliveryMethodByIdQuery query, CancellationToken ct = default)
+    public async Task<Result<DeliveryMethodResponse>> Handle(GetDeliveryMethodByIdQuery query, CancellationToken ct = default)
     {
-        var deliveryMethod = await repository.FirstOrDefultAsync(new DeliveryMethodByIdSpecification(query.Id));
+        var deliveryMethod = await repository.FirstOrDefaultAsync(new DeliveryMethodByIdSpecification(query.Id));
         if (deliveryMethod is null)
             return Result<DeliveryMethodResponse>.Failure(DeliveryMethodErrors.NotFound);
         return Result<DeliveryMethodResponse>.Success(deliveryMethod);

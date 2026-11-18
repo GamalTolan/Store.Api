@@ -14,6 +14,5 @@ namespace Store.Application.DeliveryMethods.Commands
         string? Description = null,
         bool IsAvailable = true,
         int DisplayOrder = 0) : ICommand<Result<DeliveryMethodResponse>>;
-    
-    
+
 }

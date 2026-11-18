@@ -24,12 +24,12 @@ namespace Store.Infrastructure.Repositories
         }
 
 
-        public async Task<T?> FirstOrDefultAsync(ISpecification<T> specification, CancellationToken ct = default)
+        public async Task<T?> FirstOrDefaultAsync(ISpecification<T> specification, CancellationToken ct = default)
         {
             return await SpecificationEvaluator.GetQuery(specification, _dbSet).FirstOrDefaultAsync(ct);
         }
 
-        public async Task<TResult?> FirstOrDefultAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default)
+        public async Task<TResult?> FirstOrDefaultAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default)
         {
             return await SpecificationEvaluator.GetQuery(specification, _dbSet).FirstOrDefaultAsync(ct);
         }

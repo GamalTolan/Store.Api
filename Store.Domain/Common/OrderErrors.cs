@@ -36,6 +36,8 @@ public static class OrderErrors
 
     public static readonly Error NotFound =
         Error.NotFound("Order.NotFound", "Order was not found.");
+    public static readonly Error NoOrders =
+        Error.NotFound("Order.NoOrders", "No orders created yet");
 
     public static readonly Error Unauthorized =
         Error.UnAuthorized("Order.Unauthorized", "You must be signed in to manage orders.");

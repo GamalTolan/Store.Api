@@ -16,7 +16,7 @@ public class AddBasketItemCommandHandler(IRepository<Product> productRepo, IBask
     public async Task<Result<GetBasketResponse>> HandleAsync(AddBasketItemCommand command, CancellationToken ct = default)
     {
         var product = await productRepo
-             .FirstOrDefultAsync(new ProductForBasketSpecification(command.ProductId), ct);
+             .FirstOrDefaultAsync(new ProductForBasketSpecification(command.ProductId), ct);
         if (product is null)
             return Result<GetBasketResponse>.Failure(ProductErrors.NotFound);
 

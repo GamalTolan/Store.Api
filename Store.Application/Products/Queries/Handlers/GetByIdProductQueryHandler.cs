@@ -12,7 +12,7 @@ public class GetByIdProductQueryHandler(IRepository<Product> repository) : IQuer
 {
     public async Task<Result<GetByIdProductResponse>> Handle(GetByIdProductQuery query, CancellationToken ct = default)
     {
-        var product = await repository.FirstOrDefultAsync(new ProductByIdSpecification(query.Id));
+        var product = await repository.FirstOrDefaultAsync(new ProductByIdSpecification(query.Id));
 
 
         return Result<GetByIdProductResponse>.Success(product);

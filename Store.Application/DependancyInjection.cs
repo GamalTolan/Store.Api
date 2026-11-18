@@ -18,6 +18,11 @@ using Store.Application.Identity.Commands;
 using Store.Application.Identity.Commands.Handlers;
 using Store.Application.Identity.Dtos;
 using Store.Application.Messaging;
+using Store.Application.Orders.Commands;
+using Store.Application.Orders.Commands.Handlers;
+using Store.Application.Orders.Dtos;
+using Store.Application.Orders.Queries;
+using Store.Application.Orders.Queries.Handlers;
 using Store.Application.Products.Dtos;
 using Store.Application.Products.Queries;
 using Store.Application.Products.Queries.Handlers;
@@ -62,6 +67,12 @@ public static class DependancyInjection
         service.AddScoped<ICommandHandler<CreateDeliveryMethodCommand, Result<DeliveryMethodResponse>>, CreateDeliveryMethodCommandHandler>();
         service.AddScoped<ICommandHandler<DeleteDeliveryMethodCommand, Result>, DeleteDeliveryMethodCommandHandler>();
         service.AddScoped<ICommandHandler<UpdateDeliveryMethodCommand, Result<DeliveryMethodResponse>>, UpdateDeliveryMethodCommandHandler>();
+        service.AddScoped<ICommandHandler<CreateOrderCommand, Result<OrderResponse>>, CreateOrderCommandHandler>();
+        service.AddScoped<ICommandHandler<CancelOrderCommand, Result<OrderResponse>>, CancelOrderCommandHandler>();
+
+        // Queries
+        service.AddScoped<IQueryHandler<GetOrderByIdQuery, Result<OrderResponse>>, GetOrderByIdQueryHandler>();
+        service.AddScoped<IQueryHandler<GetMyOrdersPagedQuery, Result<PagedResult<OrderResponse>>>, GetMyOrdersPagedQueryHandler>();
         service.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
         return service;
     }

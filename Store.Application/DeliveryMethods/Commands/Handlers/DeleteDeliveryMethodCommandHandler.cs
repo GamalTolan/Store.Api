@@ -12,7 +12,7 @@ public class DeleteDeliveryMethodCommandHandler(IRepository<DeliveryMethod> repo
         var entity = await repository.GetByIdAsync(command.Id);
         if (entity is null)
             return Result.Failure(DeliveryMethodErrors.NotFound);
-
+  
         repository.Delete(entity);
         await unitOfWork.SaveChangesAsync(ct);
         return Result.Success();
