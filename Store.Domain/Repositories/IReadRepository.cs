@@ -6,8 +6,8 @@ namespace Store.Domain.Reposirories;
 public interface IReadRepository<T> where T : BaseEntity
 {
  
-    Task <T?> FirstOrDefultAsync(ISpecification<T> specification, CancellationToken ct = default);
-    Task<TResult?> FirstOrDefultAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default);
+    Task <T?> FirstOrDefaultAsync(ISpecification<T> specification, CancellationToken ct = default);
+    Task<TResult?> FirstOrDefaultAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default);
     Task<IReadOnlyList<T>> ListAsync(ISpecification<T> specification, CancellationToken ct = default);
     Task <IReadOnlyList<TResult>> ListAsync<TResult>(ISpecification<T, TResult> specification, CancellationToken ct = default);
     Task<int> CountAsync(ISpecification<T> specification, CancellationToken ct = default);

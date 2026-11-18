@@ -19,6 +19,6 @@ public class DeliveryMethodConfiguration : IEntityTypeConfiguration<DeliveryMeth
         builder.Property(x => x.Price).HasPrecision(18, 2);
         builder.HasIndex(x => x.Name);
 
-
+        builder.HasQueryFilter(x => x.IsDeleted == false);
     }
 }
