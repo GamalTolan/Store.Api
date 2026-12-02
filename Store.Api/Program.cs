@@ -4,7 +4,7 @@ using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Seeding;
 namespace Store.Api
 {
-    public class Program
+     public class Program
     {
         public static async Task Main(string[] args)
         {
@@ -32,7 +32,7 @@ namespace Store.Api
                 app.UseSwaggerUI();
             }
 
-            app.UseStaticFiles();
+             app.UseStaticFiles();
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseAuthorization();

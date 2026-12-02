@@ -8,7 +8,7 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICur
 {
     public bool IsAuthenticated 
         => httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
-    public Guid Id
+    public Guid? Id
     {
         get
         {

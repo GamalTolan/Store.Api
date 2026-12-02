@@ -39,7 +39,7 @@ public class SpecificationBuilder<T> : ISpecificationBuilder<T>
         var parent = Specification.AddInclude(includeExpression);
         return new IncludeCollectionSpecificationBuilder<T, TElement>(Specification, parent);
     }
-    public ISpecificationBuilder<T> AsNoTraking()
+    public ISpecificationBuilder<T> AsNoTracking()
     {
         Specification.SetNoTracking();
         return this;
@@ -108,7 +108,7 @@ public class SpecificationBuilder<T,TResult> : ISpecificationBuilder<T, TResult>
 
     public ISpecificationBuilder<T, TResult> AsNoTraking()
     {
-        _builder.AsNoTraking();
+        _builder.AsNoTracking();
         return this;    
     }
 

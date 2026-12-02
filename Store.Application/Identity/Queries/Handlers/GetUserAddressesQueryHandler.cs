@@ -18,10 +18,10 @@ namespace Store.Application.Identity.Queries.Handlers
         public async Task<Result<IReadOnlyList<UserAddressResponse>>> Handle(GetUserAddressesQuery query, CancellationToken ct = default)
         {
             var userId = currentUserService.Id;
-            if(userId == Guid.Empty)
+            if(userId is null)
                 return Result<IReadOnlyList<UserAddressResponse>>.Failure(IdentityErrors.InvalidCredentials);
 
-            var addresses = await addressRepository.ListAsync(new UserAddressesByUserIdSpecification(userId), ct);
+            var addresses = await addressRepository.ListAsync(new UserAddressesByUserIdSpecification(userId.Value), ct);
             return Result<IReadOnlyList<UserAddressResponse>>.Success(addresses);
         }
     }

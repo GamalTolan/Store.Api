@@ -23,7 +23,7 @@ public class CancelOrderCommandHandler(
             return Result<OrderResponse>.Failure(OrderErrors.Unauthorized);
 
         var order = await orderRepository
-            .FirstOrDefaultAsync(new OrderByUserSpecification(currentUser.Id, command.OrderId), ct);
+            .FirstOrDefaultAsync(new OrderByUserSpecification(currentUser.Id.Value, command.OrderId), ct);
 
         if (order is null)
             return Result<OrderResponse>.Failure(OrderErrors.NotFound);
