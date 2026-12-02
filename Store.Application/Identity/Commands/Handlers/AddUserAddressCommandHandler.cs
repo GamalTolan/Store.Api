@@ -17,12 +17,12 @@ public class AddUserAddressCommandHandler
     public async Task<Result<UserAddressResponse>> HandleAsync(AddUserAddressCommand command, CancellationToken ct = default)
     {
        var userId = currentUser.Id;
-        if (userId == Guid.Empty)
+        if (userId is null)
             return Result<UserAddressResponse>.Failure(IdentityErrors.InvalidCredentials);
 
         var createResult = UserAddress.Create(
             Guid.NewGuid(),
-            userId,
+            userId.Value,
             command.RecipientFirstName,
             command.RecipientLastName,
             command.PhoneNumber,

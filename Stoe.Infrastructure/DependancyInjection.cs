@@ -13,6 +13,7 @@ using Store.Infrastructure.DbContexts;
 using Store.Infrastructure.Identity;
 using Store.Infrastructure.Identity.Email;
 using Store.Infrastructure.Interceptors;
+using Store.Infrastructure.Payments;
 using Store.Infrastructure.Repositories;
 using Store.Infrastructure.Seeding;
 
@@ -54,6 +55,9 @@ public static class DependancyInjection
         service.AddScoped<ICurrentUserService, CurrentUserService>();
         service.AddScoped<IRefreshTokenService, RefreshTokenService>();
         service.AddScoped<ITokenGenerator, JwtTokenGenerator>();
+        service.AddScoped<IPaymentService, StripePaymentService>();
+        service.Configure<StripeSettings>(configuration.GetSection("Stripe"));
+
 
         AddBasketCache(service, configuration);
         AddEmailServices(service, configuration);

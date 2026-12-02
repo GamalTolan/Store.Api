@@ -10,11 +10,11 @@ namespace Store.Application.Identity.Commands.Handlers
         public async Task<Result<UserProfileResponse>> HandleAsync(UpdateProfileCommand command, CancellationToken ct = default)
         {
 
-            if (currentUser.Id == Guid.Empty)
+            if (currentUser.Id is null)
                 return Result<UserProfileResponse>.Failure(IdentityErrors.InvalidCredentials);
 
             var updateResult = await identityService.UpdateProfileAsync(
-                currentUser.Id,
+                currentUser.Id.Value,
                 command.DisplayName,
                 ct);
 

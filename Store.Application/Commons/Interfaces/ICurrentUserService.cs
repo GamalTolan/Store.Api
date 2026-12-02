@@ -6,7 +6,7 @@ namespace Store.Application.Commons.Interfaces;
 
 public interface ICurrentUserService
 {
-    Guid Id { get; }
+    Guid? Id { get; }
     string Email { get; }
     string? DisplayName { get; }
 

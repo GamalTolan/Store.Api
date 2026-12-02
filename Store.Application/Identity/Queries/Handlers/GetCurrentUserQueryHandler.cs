@@ -13,7 +13,7 @@ public class GetCurrentUserQueryHandler(IIdentityService identityService, ICurre
 {
     public async Task<Result<UserProfileResponse>> Handle(GetCurrentUserQuery query, CancellationToken ct = default)
     {
-        var userResult = await identityService.GetUserByIdAsync(currentUserService.Id,ct);
+        var userResult = await identityService.GetUserByIdAsync(currentUserService.Id.Value,ct);
         if (userResult.IsFailure)
         {
             return Result<UserProfileResponse>.Failure(userResult.Error);

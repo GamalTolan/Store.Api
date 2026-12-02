@@ -22,10 +22,10 @@ public class GetMyOrdersPagedQueryHandler(
 
        
         var totalCount = await orderRepository.CountAsync(
-            new AllOrdersSpecification(currentUser.Id), ct);
+            new AllOrdersSpecification(currentUser.Id.Value), ct);
 
         var orders = await orderRepository.ListAsync(
-            new OrdersByUserPagedSpecification(currentUser.Id, query.PageNumber, query.PageSize), ct);
+            new OrdersByUserPagedSpecification(currentUser.Id.Value, query.PageNumber, query.PageSize), ct);
 
         var items = orders.Select(OrderMapping.Response).ToList();
 

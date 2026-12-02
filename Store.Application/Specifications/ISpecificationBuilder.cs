@@ -15,7 +15,7 @@ public interface ISpecificationBuilder<T>
     ISpecificationBuilder<T> Skip(int skip);
     ISpecificationBuilder<T> Take(int take);
 
-    ISpecificationBuilder<T>AsNoTraking();
+    ISpecificationBuilder<T>AsNoTracking();
     ISpecificationBuilder<T> AsTracking();
     IOrderSpecificationBuilder<T> OrderBy(Expression<Func<T, object>> orderByExpression);
     IOrderSpecificationBuilder<T> OrderByDescending(Expression<Func<T, object>> orderByExpression);

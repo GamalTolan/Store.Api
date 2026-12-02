@@ -57,6 +57,5 @@ public class AuthController(ISender sender) : ApiControllerBase
         var result = await sender.Send(command, ct);
         return FromResult(result, "Logged out successfully.");
 
-
     }
 }

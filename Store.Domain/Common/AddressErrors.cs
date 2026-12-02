@@ -10,7 +10,7 @@ public static class AddressErrors
         Error.Validation("Address.IdRequired", "Address id is required.");
 
     public static readonly Error UserIdRequired =
-        Error.Validation("Address.UserIdRequired", "User id is required.");
+        Error.Validation("Address.UserIdRequired", "User id is required.");  
 
     public static readonly Error FirstNameRequired =
         Error.Validation("Address.FirstNameRequired", "Recipient first name is required.");

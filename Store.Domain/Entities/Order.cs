@@ -37,6 +37,8 @@ public class Order : BaseEntity
     public decimal SubTotal { get; private set; }
     public decimal ShippingCost { get; private set; }
     public decimal Total { get; private set; }
+    public string? PaymentIntentId { get; private set; }
+    public DateTime? PaidAt { get; private set; }
 
     public IReadOnlyCollection<OrderItem> Items => _items;
 
@@ -96,7 +98,30 @@ public class Order : BaseEntity
         order.Total = order.SubTotal + order.ShippingCost;
         return Result<Order>.Success(order);    
     }
+    public Result MarkAsPaid(string paymentIntentId)
+    {
+        if (Status == OrderStatus.Cancelled)
+            return Result.Failure(OrderErrors.CannotPayCancelled);
 
+        
+        if (Status == OrderStatus.Processing
+            && PaymentIntentId == paymentIntentId
+            && PaidAt is not null)
+            return Result.Success();
+
+        if (Status != OrderStatus.Pending)
+            return Result.Failure(OrderErrors.InvalidPaymentState);
+
+        if (!string.IsNullOrWhiteSpace(PaymentIntentId)
+            && PaymentIntentId != paymentIntentId)
+            return Result.Failure(OrderErrors.PaymentIntentMismatch);
+
+        PaymentIntentId = paymentIntentId;
+        PaidAt = DateTime.UtcNow;
+        Status = OrderStatus.Processing;
+        UpdatedAt = DateTime.UtcNow;
+        return Result.Success();
+    }
     public Result Cancel()
     {
         if (Status != OrderStatus.Pending)
@@ -106,5 +131,16 @@ public class Order : BaseEntity
         UpdatedAt = DateTime.UtcNow;
         return Result.Success();
     }
+    public Result AttachPaymentIntent(string paymentIntentId)
+    {
+        if (Status != OrderStatus.Pending)
+            return Result.Failure(OrderErrors.InvalidPaymentState);
 
+        if (string.IsNullOrWhiteSpace(paymentIntentId))
+            return Result.Failure(OrderErrors.InvalidPaymentIntent);
+
+        PaymentIntentId = paymentIntentId.Trim();
+        UpdatedAt = DateTime.UtcNow;
+        return Result.Success();
+    }
 }

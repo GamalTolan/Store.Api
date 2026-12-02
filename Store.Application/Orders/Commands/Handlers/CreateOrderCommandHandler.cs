@@ -26,12 +26,12 @@ namespace Store.Application.Orders.Commands.Handlers
             var deliveryMethod = await deliveryMethodRepository.GetByIdAsync(command.DeliveryMethodId, ct);
             if (deliveryMethod is null)
                 return Result<OrderResponse>.Failure(DeliveryMethodErrors.NotFound);
-            var address = await userAddressRepository.FirstOrDefaultAsync(new AddressForUserOrderSpecification(currentUser.Id, command.ShippingAddressId), ct);
+            var address = await userAddressRepository.FirstOrDefaultAsync(new AddressForUserOrderSpecification(currentUser.Id.Value, command.ShippingAddressId), ct);
             if (address is null)
                 return Result<OrderResponse>.Failure(OrderErrors.ShippingAddressNotFound);
 
 
-            var basket = await basketStore.GetAsync(currentUser.Id, ct);
+            var basket = await basketStore.GetAsync(currentUser.Id.Value, ct);
             if (basket is null || basket.Items.Count == 0)
                 return Result<OrderResponse>.Failure(OrderErrors.EmptyBasket);
 
@@ -41,7 +41,7 @@ namespace Store.Application.Orders.Commands.Handlers
 
             var result = Order.Create(
                 Guid.NewGuid(),
-                currentUser.Id,
+                currentUser.Id.Value,
                 deliveryMethod,
                 address,
                 items

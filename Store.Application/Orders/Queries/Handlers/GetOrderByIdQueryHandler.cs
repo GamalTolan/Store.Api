@@ -19,7 +19,7 @@ public class GetOrderByIdQueryHandler(
             return Result<OrderResponse>.Failure(OrderErrors.Unauthorized);
 
         var order = await orderRepository.FirstOrDefaultAsync(
-            new OrderByUserSpecification(currentUser.Id, query.OrderId),
+            new OrderByUserSpecification(currentUser.Id.Value, query.OrderId),
             ct);
 
         if (order is null)
