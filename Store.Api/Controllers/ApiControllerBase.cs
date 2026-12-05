@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Store.Api.Models;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Reposirories;
 
 namespace Store.Api.Controllers;

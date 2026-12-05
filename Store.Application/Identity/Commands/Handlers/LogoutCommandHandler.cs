@@ -1,6 +1,7 @@
 ﻿using Store.Application.Commons.Interfaces;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 
 namespace Store.Application.Identity.Commands.Handlers
 {

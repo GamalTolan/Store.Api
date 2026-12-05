@@ -46,8 +46,8 @@ namespace Store.Infrastructure.Caching
             var envelop = new CacheEnvelop<T>
             {
                 PayLoad = value,
-                CreatedAtUtc = existing?.LastAccessedUtc ?? DateTimeOffset.Now,
-                LastAccessedUtc = DateTimeOffset.Now
+                CreatedAtUtc = existing?.LastAccessedUtc ?? DateTime.Now,
+                LastAccessedUtc = DateTime.Now
             };
             await SetOrRemoveIfExpiredAsync(key, envelop, ct);
         }

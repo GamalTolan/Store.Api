@@ -2,6 +2,7 @@
 using Store.Application.DeliveryMethods.Specifications;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Entities;
 using Store.Domain.Reposirories;
 

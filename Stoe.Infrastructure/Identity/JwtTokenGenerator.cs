@@ -34,6 +34,7 @@ public sealed class JwtTokenGenerator(IOptions<JwtSettings> settings) : ITokenGe
              issuer: _settings.Issuer,
              audience: _settings.Audience,
              claims: claims,
+             expires: expiration,
              signingCredentials: credentials
             );
 

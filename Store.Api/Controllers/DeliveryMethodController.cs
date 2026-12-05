@@ -12,8 +12,7 @@ public class DeliveryMethodController(ISender sender) : ApiControllerBase
 {
     
 
-    [HttpGet("getAll")]
-    [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<DeliveryMethodResponse>>), StatusCodes.Status200OK)]
+    [HttpGet]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<DeliveryMethodResponse>>>> GetAll(
         CancellationToken ct)
     {
@@ -22,8 +21,7 @@ public class DeliveryMethodController(ISender sender) : ApiControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [ProducesResponseType(typeof(ApiResponse<DeliveryMethodResponse>), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    
     public async Task<ActionResult<ApiResponse<DeliveryMethodResponse>>> GetById(
         Guid id,
         CancellationToken ct)
@@ -33,9 +31,6 @@ public class DeliveryMethodController(ISender sender) : ApiControllerBase
     }
 
     [HttpPost("create")]
-    [ProducesResponseType(typeof(ApiResponse<DeliveryMethodResponse>), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ApiResponse<DeliveryMethodResponse>>> Create(
         [FromBody] CreateDeliveryMethodRequest request,
         CancellationToken ct)
@@ -61,10 +56,7 @@ public class DeliveryMethodController(ISender sender) : ApiControllerBase
     }
 
     [HttpPut("update/{id:guid}")]
-    [ProducesResponseType(typeof(ApiResponse<DeliveryMethodResponse>), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    
     public async Task<ActionResult<ApiResponse<DeliveryMethodResponse>>> Update(
         Guid id,
         [FromBody] UpdateDeliveryMethodRequest request,
@@ -84,8 +76,6 @@ public class DeliveryMethodController(ISender sender) : ApiControllerBase
     }
 
     [HttpDelete("delete/{id:guid}")]
-    [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiResponse>> Delete(Guid id, CancellationToken ct)
     {
         var result = await sender.Send(new DeleteDeliveryMethodCommand(id), ct);

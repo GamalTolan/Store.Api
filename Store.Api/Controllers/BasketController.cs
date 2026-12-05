@@ -7,6 +7,7 @@ using Store.Application.Basket.Dtos;
 using Store.Domain.Common;
 using Store.Domain.Repositories;
 using System.Security.Claims;
+using Store.Domain.Common.Errors;
 
 namespace Store.Api.Controllers;
 

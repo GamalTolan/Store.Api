@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Store.Domain.Common;
+namespace Store.Domain.Common.Errors;
 public static class AddressErrors
 {
     public static readonly Error IdRequired =

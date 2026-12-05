@@ -5,6 +5,7 @@ using MimeKit;
 using Store.Application.Commons.Interfaces;
 using Store.Application.Commons.Settings;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 
 namespace Store.Infrastructure.Identity.Email;
 

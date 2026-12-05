@@ -1,6 +1,7 @@
 ﻿using Store.Application.Commons.Interfaces;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 
 namespace Store.Application.Identity.Commands.Handlers;
 
@@ -13,16 +14,13 @@ public sealed class ConfirmEmailCommandHandler(
         ConfirmEmailCommand command,
         CancellationToken ct = default)
     {
-        // Check whether the user exists.
-        var userResult = await identityService.GetUserByEmailAsync(
-            command.Email);
+        var email = command.Email.Trim();
+        var userResult = await identityService.GetUserByEmailAsync(email);
 
         if (userResult.IsFailure)
             return Result.Failure(userResult.Error!);
 
-        //  Check whether the email is already confirmed.
-        var isConfirmed = await identityService.IsEmailConfarmed(
-            command.Email, ct);
+        var isConfirmed = await identityService.IsEmailConfarmed(email, ct);
 
         if (isConfirmed)
             return Result.Failure(
@@ -30,7 +28,7 @@ public sealed class ConfirmEmailCommandHandler(
 
         // Validate and consume OTP.
         var isValidCode = await codeStore.ValidateAndConsumeAsync(
-            command.Email,
+            email,
             command.Code,
             ct);
 
@@ -42,10 +40,7 @@ public sealed class ConfirmEmailCommandHandler(
                     "The verification code is invalid or expired."));
         }
 
-        // Confirm email in Identity.
-        var confirmResult = await identityService.ConfirmEmailAsync(
-            command.Email,
-            ct);
+        var confirmResult = await identityService.ConfirmEmailAsync(email, ct);
 
         if (confirmResult.IsFailure)
             return confirmResult;

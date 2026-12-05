@@ -10,11 +10,8 @@ namespace Store.Api.Controllers;
 
 public class OrderController(ISender sender) : ApiControllerBase
 {
-    private const int MaxPageSize = 50;
 
     [HttpGet]
-    [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<OrderResponse>>), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<OrderResponse>>>> GetMyOrders(
         [FromQuery] GetMyOrdersPagedQuery query,
         CancellationToken ct = default)
@@ -25,9 +22,7 @@ public class OrderController(ISender sender) : ApiControllerBase
     }
 
     [HttpGet("getById/{id:guid}")]
-    [ProducesResponseType(typeof(ApiResponse<OrderResponse>), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    
     public async Task<ActionResult<ApiResponse<OrderResponse>>> GetById(
         Guid id,
         CancellationToken ct)
@@ -37,10 +32,6 @@ public class OrderController(ISender sender) : ApiControllerBase
     }
 
     [HttpPost("create")]
-    [ProducesResponseType(typeof(ApiResponse<OrderResponse>), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiResponse<OrderResponse>>> Create(
         [FromBody] CreateOrderRequest request,
         CancellationToken ct)
@@ -60,15 +51,21 @@ public class OrderController(ISender sender) : ApiControllerBase
     }
 
     [HttpPost("{id:guid}/cancel")]
-    [ProducesResponseType(typeof(ApiResponse<OrderResponse>), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ApiResponse<OrderResponse>>> Cancel(
         Guid id,
         CancellationToken ct)
     {
         var result = await sender.Send(new CancelOrderCommand(id), ct);
         return FromResult(result, "Order cancelled successfully");
+    }
+
+    [HttpPost("{id:guid}/payment")]
+    
+    public async Task<ActionResult<ApiResponse<PaymentClientSecretResponse>>> CreatePayment(
+       Guid id,
+       CancellationToken ct)
+    {
+        var result = await sender.Send(new CreateOrderPaymentCommand(id), ct);
+        return FromResult(result, "Payment intent created successfully");
     }
 }

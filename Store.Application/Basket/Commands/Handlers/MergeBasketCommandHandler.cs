@@ -1,6 +1,7 @@
 ﻿using Store.Application.Basket.Dtos;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Repositories;
 
 namespace Store.Application.Basket.Commands.Handlers;

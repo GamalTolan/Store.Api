@@ -1,4 +1,5 @@
 ﻿using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using System.Xml.Linq;
 
 namespace Store.Domain.Entities;

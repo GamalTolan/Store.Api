@@ -1,4 +1,4 @@
-﻿namespace Store.Domain.Common;
+﻿namespace Store.Domain.Common.Errors;
 
 public record Error(string Code , string ErrorMessage ,ErrorType ErrorType)
 {

@@ -1,6 +1,6 @@
 ﻿using Store.Domain.Entities;
 
-namespace Store.Domain.Common;
+namespace Store.Domain.Common.Errors;
 
 public class ProductErrors
 {

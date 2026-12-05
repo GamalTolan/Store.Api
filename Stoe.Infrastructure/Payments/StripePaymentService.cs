@@ -5,6 +5,7 @@ using Store.Application.Commons.Models;
 using Store.Application.Commons.Settings;
 using Store.Application.Orders.Specifications;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Entities;
 using Store.Domain.Reposirories;
 using Stripe;

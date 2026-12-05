@@ -2,6 +2,7 @@
 using Store.Application.Commons.Interfaces;
 using Store.Application.Commons.Models;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Constans;
 
 namespace Store.Infrastructure.Identity;

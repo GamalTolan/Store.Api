@@ -4,6 +4,7 @@ using Store.Application.Commons.Interfaces;
 using Store.Application.Commons.Models;
 using Store.Application.Commons.Settings;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using Store.Domain.Entities;
 using System.Security.Cryptography;
 using System.Text;

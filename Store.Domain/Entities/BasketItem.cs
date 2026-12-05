@@ -1,4 +1,5 @@
 ﻿using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using System.Runtime.InteropServices.JavaScript;
 using System.Text.Json.Serialization;
 

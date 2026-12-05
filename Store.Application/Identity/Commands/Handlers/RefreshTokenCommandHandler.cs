@@ -2,6 +2,7 @@
 using Store.Application.Identity.Dtos;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 using System;
 using System.Collections.Generic;
 using System.Text;

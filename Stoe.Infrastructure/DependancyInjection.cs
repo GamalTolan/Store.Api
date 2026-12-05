@@ -16,6 +16,7 @@ using Store.Infrastructure.Interceptors;
 using Store.Infrastructure.Payments;
 using Store.Infrastructure.Repositories;
 using Store.Infrastructure.Seeding;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Store.Infrastructure;
 
@@ -58,6 +59,7 @@ public static class DependancyInjection
         service.AddScoped<IPaymentService, StripePaymentService>();
         service.Configure<StripeSettings>(configuration.GetSection("Stripe"));
 
+        service.AddHybridCache(); 
 
         AddBasketCache(service, configuration);
         AddEmailServices(service, configuration);
@@ -93,6 +95,11 @@ public static class DependancyInjection
         if (string.IsNullOrWhiteSpace(redisConnection))
             throw new InvalidOperationException(
                 "Redis connection string is required for OTP storage.");
+        services.AddStackExchangeRedisCache(options =>
+        {
+            options.Configuration = redisConnection;
+            options.InstanceName = "Store:";
+        });
 
         services.AddSingleton<IConnectionMultiplexer>(
             _ => ConnectionMultiplexer.Connect(redisConnection));

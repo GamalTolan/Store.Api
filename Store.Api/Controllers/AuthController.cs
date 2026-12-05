@@ -40,7 +40,7 @@ public class AuthController(ISender sender) : ApiControllerBase
     }
 
     [HttpPost("refresh-token")]
-    [AllowAnonymous] // the access token is usually expired at this point
+    [AllowAnonymous] 
     public async Task<ActionResult<ApiResponse<AuthResponse>>> Refresh(
         [FromBody] RefreshTokenCommand command,
         CancellationToken ct)

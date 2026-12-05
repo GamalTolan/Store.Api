@@ -4,6 +4,7 @@ using Store.Application.Commons.Settings;
 using Store.Application.Identity.Dtos;
 using Store.Application.Messaging;
 using Store.Domain.Common;
+using Store.Domain.Common.Errors;
 
 namespace Store.Application.Identity.Commands.Handlers;
 

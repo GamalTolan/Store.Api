@@ -14,7 +14,7 @@ namespace Store.Api
             builder.Services.AddApplication();
             var app = builder.Build();
             app.UseExceptionHandler();
-
+            app.UseHttpsRedirection();
             if (app.Environment.IsDevelopment())
             {
                 await using var scope = app.Services.CreateAsyncScope();
@@ -24,8 +24,6 @@ namespace Store.Api
                 await dbSeed.SeedAllAsync();
             }
 
-
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();

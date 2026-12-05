@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Store.Domain.Common;
+namespace Store.Domain.Common.Errors;
 
 public static class IdentityErrors
 {
