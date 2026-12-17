@@ -8,6 +8,7 @@ using Store.Application.Orders.Queries;
 
 namespace Store.Api.Controllers;
 
+[Authorize]
 public class OrderController(ISender sender) : ApiControllerBase
 {
 

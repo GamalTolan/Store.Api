@@ -8,7 +8,7 @@ using System.Windows.Input;
 
 namespace Store.Application.Identity.Commands
 {
-    public sealed record UpdateProfileCommand(Guid UserId , string Email , string DisplayName) : ICommand<Result<UserProfileResponse>>
+    public sealed record UpdateProfileCommand(string DisplayName) : ICommand<Result<UserProfileResponse>>
     {
     }
 }

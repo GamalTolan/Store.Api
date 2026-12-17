@@ -70,7 +70,7 @@ public static class DependancyInjection
         service.AddScoped<ICommandHandler<CreateOrderCommand, Result<OrderResponse>>, CreateOrderCommandHandler>();
         service.AddScoped<ICommandHandler<CancelOrderCommand, Result<OrderResponse>>, CancelOrderCommandHandler>();
         service.AddScoped<ICommandHandler<CreateOrderPaymentCommand, Result<PaymentClientSecretResponse>>, CreateOrderPaymentCommandHandler>();
-
+        service.AddScoped<ICommandHandler<HandleStripeWebhookCommand, Result>, HandleStripeWebhookCommandHandler>();
         // Queries
         service.AddScoped<IQueryHandler<GetOrderByIdQuery, Result<OrderResponse>>, GetOrderByIdQueryHandler>();
         service.AddScoped<IQueryHandler<GetMyOrdersPagedQuery, Result<PagedResult<OrderResponse>>>, GetMyOrdersPagedQueryHandler>();

@@ -15,7 +15,6 @@ public class BasketController(ISender sender) : ApiControllerBase
 {
     private const string AnonymousIdHeader = "X-Buyer-Id";
 
-    // GET api/basket
     [HttpGet]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Get(
         [FromServices] IBasketStore basketStore,
@@ -31,7 +30,6 @@ public class BasketController(ISender sender) : ApiControllerBase
             "Basket retrieved successfully");
     }
 
-    // POST api/basket/items
     [HttpPost("items")]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> AddItem(
         [FromBody] AddItemRequest request,
@@ -50,7 +48,6 @@ public class BasketController(ISender sender) : ApiControllerBase
         return FromResult(result, "Item added to basket");
     }
 
-    // PUT api/basket/items/{productId}
     [HttpPut("items/{productId:guid}")]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> UpdateQuantity(
         Guid productId,
@@ -70,7 +67,6 @@ public class BasketController(ISender sender) : ApiControllerBase
         return FromResult(result, "Item quantity updated");
     }
 
-    // DELETE api/basket/items/{productId}
     [HttpDelete("items/{productId:guid}")]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> RemoveItem(
         Guid productId,
@@ -88,7 +84,6 @@ public class BasketController(ISender sender) : ApiControllerBase
         return FromResult(result, "Item removed from basket");
     }
 
-    // DELETE api/basket
     [HttpDelete]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Clear(
         CancellationToken ct)
@@ -103,7 +98,6 @@ public class BasketController(ISender sender) : ApiControllerBase
         return FromResult(result, "Basket cleared");
     }
 
-    // POST api/basket/merge
     [HttpPost("merge")]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Merge(
         CancellationToken ct)
