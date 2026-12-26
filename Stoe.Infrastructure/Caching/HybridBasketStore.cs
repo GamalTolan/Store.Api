@@ -3,7 +3,7 @@ using Store.Domain.Repositories;
 
 namespace Store.Infrastructure.Caching;
 
-public class HybirdBasketStore(ICachedAggregateStore<Basket> store) : IBasketStore
+public class HybridBasketStore(ICachedAggregateStore<Basket> store) : IBasketStore
 {
 
     public async Task<Basket> GetOrCreateAsync(Guid buyerId, CancellationToken ct = default)
@@ -15,6 +15,7 @@ public class HybirdBasketStore(ICachedAggregateStore<Basket> store) : IBasketSto
                   var createResult = Basket.CreateEmpity(buyerId);
                   if (createResult.IsFailure)
                       throw new Exception();
+
                   return createResult.Value;
               },
               ct

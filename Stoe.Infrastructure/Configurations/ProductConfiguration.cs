@@ -12,7 +12,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.Description).IsRequired().HasMaxLength(700);
         builder.Property(p => p.PictureUrl).IsRequired().HasMaxLength(500);
         builder.Property(x => x.UpdatedAt).IsRequired(false);
-
+        builder.Property(p => p.Price).HasPrecision(18, 2);
 
         builder.HasOne(p => p.Brand)
             .WithMany(b => b.Products)

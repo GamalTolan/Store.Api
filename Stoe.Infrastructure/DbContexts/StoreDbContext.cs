@@ -13,7 +13,6 @@ public class StoreDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(StoreDbContext).Assembly, type => type.Namespace == "Store.Infrastructure.Configurations");
         modelBuilder.Ignore<RefreshToken>();
-
         base.OnModelCreating(modelBuilder);
     }
 

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Store.Application;
 using Store.Infrastructure;
 using Store.Infrastructure.DbContexts;
@@ -15,20 +16,19 @@ namespace Store.Api
             var app = builder.Build();
             app.UseExceptionHandler();
             app.UseHttpsRedirection();
-            if (app.Environment.IsDevelopment())
-            {
+          
+            
                 await using var scope = app.Services.CreateAsyncScope();
                 var dbSeed = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
                 var context = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
                 //await context.Database.MigrateAsync();
                 await dbSeed.SeedAllAsync();
-            }
+            
 
-            if (app.Environment.IsDevelopment())
-            {
+           
                 app.UseSwagger();
                 app.UseSwaggerUI();
-            }
+           
 
              app.UseStaticFiles();
             app.UseHttpsRedirection();

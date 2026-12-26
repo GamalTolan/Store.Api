@@ -16,7 +16,6 @@ using Store.Infrastructure.Interceptors;
 using Store.Infrastructure.Payments;
 using Store.Infrastructure.Repositories;
 using Store.Infrastructure.Seeding;
-using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Store.Infrastructure;
 
@@ -85,7 +84,7 @@ public static class DependancyInjection
         }
         services.AddHybridCache();
         services.AddScoped(typeof(ICachedAggregateStore<>), typeof(CachedAggregateStore<>));
-        services.AddScoped<IBasketStore, HybirdBasketStore>();
+        services.AddScoped<IBasketStore, HybridBasketStore>();
 
     }
     private static void AddEmailServices(IServiceCollection services, IConfiguration configuration)

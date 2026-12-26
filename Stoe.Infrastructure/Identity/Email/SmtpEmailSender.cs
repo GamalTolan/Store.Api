@@ -1,12 +1,12 @@
-﻿using MailKit.Net.Smtp;
+﻿using MimeKit;
+using MailKit;
+using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
-using MimeKit;
 using Store.Application.Commons.Interfaces;
 using Store.Application.Commons.Settings;
 using Store.Domain.Common;
 using Store.Domain.Common.Errors;
-
 namespace Store.Infrastructure.Identity.Email;
 
 public sealed class SmtpEmailSender(IOptions<EmailSettings> options) : IEmailSender

@@ -18,7 +18,7 @@ public class BasketController(ISender sender) : ApiControllerBase
     [HttpGet]
     public async Task<ActionResult<ApiResponse<GetBasketResponse>>> Get(
         [FromServices] IBasketStore basketStore,
-        CancellationToken ct)
+        CancellationToken ct) 
     {
         if (!TryGetBuyerId(out var buyerId))
             return BuyerIdMissing();
