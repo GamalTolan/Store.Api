@@ -113,7 +113,7 @@ Store.Api.sln
 │   ├── Messaging/             # ICommand, IQuery, Sender
 │   └── Specifications/
 ├── Store.Domain/              # Entities, Result, errors, contracts
-└── Stoe.Infrastructure/       # Store.Infrastructure project
+└── Store.Infrastructure/       # Store.Infrastructure project
     ├── Caching/  Configurations/  DbContexts/
     ├── Identity/              # Identity context, JWT, OTP, email
     ├── Interceptors/  Payments/  Repositories/
@@ -121,7 +121,6 @@ Store.Api.sln
     └── Seeding/
 ```
 
-> The Infrastructure folder is named `Stoe.Infrastructure`; the project file inside it is `Store.Infrastructure.csproj`.
 
 ## Database Design
 
